@@ -37,6 +37,7 @@ git-annex) are in `CLAUDE.md`.
 ## Launching and core updates
 
 - Launching: on the user's go, start each kickoff with `start_session` (initiation user_asked, the kickoff's title, file boundaries in the prompt). If `start_session` is not available, fall back to the private hub's Launch button (http://127.0.0.1:8721, a `claude://code/new` deep link), then `claude -n "<title>" "<kickoff>"` in a terminal tab. Terminal sessions may not appear in `list_sessions`, so rely on their wrap reports.
+- Codex workers (user decision 2026-11-26, relayed by persolog-manager): a kickoff whose second line is `agent: codex · folder: <dir> · read-only|write` is started with `codex-run -C <dir> [--write] --by musifold-manager --title "<kickoff title>" -f <kickoff>` instead of a session; follow-ups with `codex-run --resume <run> "…"`. Each round: `codex-threads --since <last round> --project Musifold`, read finished workers with `codex-threads show <run>`; a row "continued interactively" is Arash's. Rules and guards: /home/arash/dev/persolog/docs/setup/agents.md → "Codex workers". Kickoffs carry `agent: claude|codex`.
 - Core updates: follow the core's "Core updates" section (`core update · <ver> · what changed · do:` messages arrive via persolog-manager).
 - File inbox: `inbox/` (`files_inbox` in `.claude/manager.yml`, user decision 2026-11-24). New files there are gitignored; the committed `inbox/img-guide.md` stays tracked. The round lists the files and proposes what to do with each.
 
