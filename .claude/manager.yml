@@ -24,6 +24,8 @@ units:                                  # longest path prefix wins; group paths 
     paths: [docs/tutorials/fundamentals, docs/assets/widgets/acoustics.js, docs/assets/widgets/scales.js, docs/assets/widgets/tonnetz.js]
   - name: guitar
     paths: [docs/tutorials/guitar-harmony, docs/assets/widgets/guitar.js, docs/assets/widgets/guitar-chords.js, docs/assets/widgets/move-graph.js]
+  - name: app
+    paths: [docs/tutorials/practice, docs/assets/widgets/challenge.js]
   - name: core
     paths: [docs/assets/musifold.js, docs/assets/musifold.css]
   - name: site

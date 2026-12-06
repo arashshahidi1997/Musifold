@@ -28,6 +28,10 @@ Not on the published move map until they have a lesson (also noted in comments i
 
 - 2026-11-19, user: a discussion + research approach for brainstorming music genres: baroque, classical, jazz, blues. Open questions for when it is picked up: the format (a discussion page per genre, a research session with quote-checked claims, or both), and how genres connect to the existing tutorials (Tonnetz, guitar moves).
 
+## App
+
+- 2026-11-25, user: an app for interactive music concepts, lessons, theory, a practical guide and challenges, set up like a language-learning app (Lingua-style). Proposal: a path/unit/lesson/challenge structure with short drills, spaced review and streaks, reusing the existing widgets (`docs/assets/widgets/`) as the exercise engine, with the Quarto notes as the lesson content. Open questions for when it is picked up: PWA vs native, content format (typed JSON exercises generated from the notes vs hand-written), progress storage (local first), and whether it lives in this repo or a sibling one. First step would be a prototype of one challenge type inside the existing site (no new app).
+
 ## Outreach
 
 - 2026-11-19, user (premature, a possible direction): look at who else works on similar ideas (geometric and interactive music theory sites, channels), and whether Musifold could be promoted on YouTube or elsewhere.
