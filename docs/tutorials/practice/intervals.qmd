@@ -1,0 +1,58 @@
+---
+title: "Practice: Name the Interval"
+subtitle: "A short ear-training round"
+draft: true
+format:
+  html:
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/challenge.js"></script>
+  revealjs:
+    output-file: intervals-slides.html
+    slide-number: true
+    scrollable: true
+    smaller: true
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/challenge.js"></script>
+---
+
+# Name the interval
+
+## How it works
+
+An interval is the distance between two notes, counted in semitones. In a round you hear two notes and name the interval. After you answer, the two notes light up on a keyboard.
+
+- **Intervals** sets what can come up: five common ones, eight, or all twelve.
+- **Sound** sets whether the notes come one after the other, together, or mixed.
+- Changing either setting starts the round over. Nothing is saved between rounds.
+
+Turn your sound on first.
+
+## A round
+
+::: {.mf-widget data-widget="challenge" data-type="intervals" data-length="10"}
+[Interactive challenge: ten "name the interval" questions with sound. It needs JavaScript.]{.mf-noscript}
+:::
+
+---
+
+## Hints
+
+Sing the first note, then the second, and compare with songs you know.
+
+| Semitones | Interval | A tune that starts with it (going up) |
+|---|---|---|
+| 3 | minor 3rd | *Greensleeves* |
+| 4 | major 3rd | *When the Saints Go Marching In* |
+| 5 | perfect 4th | *Here Comes the Bride* |
+| 7 | perfect 5th | *Twinkle, Twinkle, Little Star* |
+| 12 | octave | *Over the Rainbow* |
+
+Wide intervals sound open and empty when played together; seconds and sevenths sound rough.
