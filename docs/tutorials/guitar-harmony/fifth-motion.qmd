@@ -1,7 +1,6 @@
 ---
 title: "Fifth motion"
 subtitle: "The root falls a fifth"
-draft: true
 format:
   html:
     include-in-header:

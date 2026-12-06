@@ -1,7 +1,6 @@
 ---
 title: "Guitar Harmony"
 subtitle: "A fretboard guide: the move map"
-draft: true
 toc: false
 format:
   html:
@@ -67,5 +66,4 @@ Parked ideas (not on the map until they have a lesson):
 - Pedal point and walking bass lines; slash chords and inversions
 - Minor circle of fifths: i – iv – ♭VII – ♭III – ♭VI – ii° – V – i
 - Strummed audio (strings staggered)
-- Then: remove `draft: true`, add the cluster pages to the navbar and index.
 -->

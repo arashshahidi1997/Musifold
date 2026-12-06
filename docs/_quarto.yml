@@ -21,6 +21,8 @@ website:
         text: Home
       - href: tutorials/fundamentals/fundamentals.qmd
         text: Fundamentals
+      - href: tutorials/guitar-harmony/map.qmd
+        text: Guitar Harmony
     right:
       - icon: github
         href: https://github.com/arashshahidi1997/Musifold

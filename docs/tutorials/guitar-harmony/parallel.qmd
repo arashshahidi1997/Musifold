@@ -1,7 +1,6 @@
 ---
 title: "Parallel slides"
 subtitle: "The whole shape moves"
-draft: true
 format:
   html:
     include-in-header:

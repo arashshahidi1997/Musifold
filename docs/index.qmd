@@ -61,8 +61,8 @@ resolve. With notes for violin.
 [Slides](tutorials/fundamentals/fundamentals-slides.html){.btn .btn-sm .btn-outline-secondary}
 :::
 
-::: {.g-col-12 .g-col-md-6 .mf-card .mf-card-soon}
-[In progress]{.mf-badge .mf-badge-soon}
+::: {.g-col-12 .g-col-md-6 .mf-card}
+[Available]{.mf-badge}
 
 ### Guitar Harmony
 
@@ -70,7 +70,9 @@ Short lessons on the fretboard: the geometry of intervals across the
 strings, where the chords of a key live, voice leading, and the
 progressions that make music move.
 
-[21 lessons · playable fretboards]{.mf-meta}
+[A move map · 5 lesson pages · playable fretboards · page and slides]{.mf-meta}
+
+[Read](tutorials/guitar-harmony/map.qmd){.btn .btn-sm .btn-primary}
 :::
 
 :::

@@ -1,7 +1,6 @@
 ---
 title: "Space"
 subtitle: "Where notes live on the fretboard"
-draft: true
 format:
   html:
     include-in-header:
@@ -64,6 +63,8 @@ From a note to a higher (thinner) string:
 | Minor 10th | three strings over, **same fret** | +1 |
 | Major 10th | three strings over, **+1** | **+2** |
 
+---
+
 The 10ths (a 3rd plus an octave) give the wide, open sound of the plucked chords in
 *Road Trippin'* (Red Hot Chili Peppers), where each chord's pattern is in 10ths. From A→B and D→high E the B string adds a fret, which is why
 those shapes are "one or two frets forward".
@@ -71,6 +72,8 @@ those shapes are "one or two frets forward".
 ::: {.mf-widget data-widget="interval-finder"}
 [Interactive figure: click a fret to see its octaves, 5ths, 4ths, 3rds and 10ths. It needs JavaScript.]{.mf-noscript}
 :::
+
+---
 
 **Try:** click a note on the A string, then find its octave on the G string
 and its major 10th on the B string without looking.
