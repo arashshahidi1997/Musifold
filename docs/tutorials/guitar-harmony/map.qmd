@@ -12,6 +12,19 @@ format:
           <script src="../../assets/widgets/guitar.js"></script>
           <script src="../../assets/widgets/guitar-chords.js"></script>
           <script src="../../assets/widgets/move-graph.js"></script>
+  revealjs:
+    output-file: map-slides.html
+    slide-number: true
+    scrollable: true
+    smaller: true
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/guitar.js"></script>
+          <script src="../../assets/widgets/guitar-chords.js"></script>
+          <script src="../../assets/widgets/move-graph.js"></script>
 ---
 
 Most harmony "tricks" are **moves**: ways of getting from one chord to the
@@ -24,11 +37,15 @@ This map groups the moves by **how the voices move**, not by topic. Start
 anywhere, follow a **path**, or pick a **song** to see which moves it uses
 and hear its progression.
 
+---
+
+::: {style="max-width: 82%; margin: 0 auto;"}
 ::: {.mf-widget data-widget="move-graph"}
 [Interactive figure: the move map. It needs JavaScript.]{.mf-noscript}
 :::
+:::
 
-# The five clusters
+# The five clusters {#clusters}
 
 Each cluster has a page and a slide deck. The lessons in them are short: an
 idea, how it looks on the neck, an interactive fretboard, songs that use the

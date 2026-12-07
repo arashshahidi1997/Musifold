@@ -42,6 +42,8 @@ which is a **major 3rd** (4 frets).
 **The B-string rule:** any shape that crosses from G to B moves **one fret
 higher** on the far side. Every "exception" in guitar geometry is this rule.
 
+---
+
 ::: {.mf-widget data-widget="string-intervals"}
 [Interactive figure: interval shapes walking across the strings, showing the B-string shift. It needs JavaScript.]{.mf-noscript}
 :::
@@ -91,6 +93,8 @@ Find the tonic, and the other chords sit in a fixed pattern around it:
 - **vi** (the relative minor) is **3 frets below** the tonic on the same string.
 - With the tonic on the 5th string, **V is directly above it** on the 6th string, same fret.
 
+---
+
 ::: {.mf-widget data-widget="key-map"}
 [Interactive figure: the diatonic chords of a key laid out on the neck. It needs JavaScript.]{.mf-noscript}
 :::
@@ -106,6 +110,8 @@ Find the tonic, and the other chords sit in a fixed pattern around it:
 Any note can be the **root**, the **3rd** or the **5th** of a chord, and each
 of those can be major or minor. That gives six chords for every melody note.
 For C: C and Cm (root), A♭ and Am (3rd), F and Fm (5th).
+
+---
 
 ::: {.mf-widget data-widget="chord-roles"}
 [Interactive figure: pick a note and its role to see the chord built around it. It needs JavaScript.]{.mf-noscript}

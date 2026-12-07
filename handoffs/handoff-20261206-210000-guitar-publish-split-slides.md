@@ -3,7 +3,7 @@ title: "guitar · publish + split slides"
 date: 2026-12-06
 timestamp: 20261206-210000
 series: "guitar"
-status: open
+status: consumed
 git_commit: "HEAD"
 refs: ["handoff-20261124-120000-guitar-widget-bugs.md"]
 ---

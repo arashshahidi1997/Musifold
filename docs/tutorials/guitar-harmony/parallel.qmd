@@ -42,6 +42,8 @@ Two borrowed major chords from the parallel minor that you slide as a whole shap
 - **♭VI → ♭VII → I** (A♭ → B♭ → C): a triumphant cadence, the same barre sliding **up in whole steps**.
 - **V → ♭VI**: a deceptive cadence that also borrows (compare [Cadences](fifth-motion.html#cadences)).
 
+---
+
 ::: {.mf-widget data-widget="progression" data-position="3" data-presets="♭VII = C B♭ F C | I ♭VII IV I; ♭VI–♭VII–I = C A♭ B♭ C | I ♭VI ♭VII I; V → ♭VI = C G7 A♭ | I V7 ♭VI"}
 [Interactive figure: ♭VII and ♭VI. It needs JavaScript.]{.mf-noscript}
 :::
@@ -58,6 +60,8 @@ For the borrowed iv, where only one note changes, see [Borrowed iv](hold-step.ht
 scale, ending on a **major** V borrowed from harmonic minor. Its G♯ pulls
 back to A. On the neck it is the same barre shape stepping down, the sound of
 flamenco.
+
+---
 
 ::: {.mf-widget data-widget="progression" data-position="5" data-loop="" data-chords="Am G F E" data-labels="i ♭VII ♭VI V"}
 [Interactive figure: the Andalusian cadence. It needs JavaScript.]{.mf-noscript}
