@@ -5,6 +5,7 @@
 // A challenge type is registered with `Musifold.challenge.define(name, type)`:
 //   type.title                        heading shown in the widget
 //   type.settings                     [{ id, label, options: [{ value, label }], initial }]  (difficulty, sound, ...)
+//   type.tall                         optional: allow a taller figure in the stage
 //   type.round(settings, length)      -> array of questions
 // and each question is { prompt, choices: [{ id, label, title? }], answer: id,
 //   play(),                         sound the question (called on start and on "Replay")
@@ -38,7 +39,10 @@
     .mf-ch-big { font-size: 2em; font-weight: 700; color: var(--mf-accent); }
     .mf-ch-misses { text-align: left; margin: 6px auto; max-width: 30em; font-size: 0.9em; }
     .mf-ch-misses li { margin: 2px 0; }
+    .mf-ch-stage .mf-ch-from { text-align: center; padding: 18px 0; font-size: 1.15em; }
+    .mf-ch-stage.mf-tall svg { max-height: 190px; }
     .reveal .mf-ch-stage svg { max-height: 110px; }
+    .reveal .mf-ch-stage.mf-tall svg { max-height: 170px; }
   `;
 
   function injectCss() {
@@ -106,7 +110,7 @@
       current = questions[index];
       answered = false;
       body.innerHTML = ""; ctl.innerHTML = "";
-      const stage = el("div", { class: "mf-ch-stage" }, body);
+      const stage = el("div", { class: "mf-ch-stage" + (type.tall ? " mf-tall" : "") }, body);
       current.draw(stage, false);
       el("div", { class: "mf-ch-prompt", text: current.prompt }, body);
       const box = el("div", { class: "mf-ch-choices" }, body);
@@ -271,6 +275,195 @@
         const q = intervalQuestion(semis, mode);
         q.choices = pool.slice().sort((a, b) => a - b).map((s) => ({ id: s, label: INTERVALS[s][0], title: `${INTERVALS[s][1]} · ${s} semitones` }));
         q.answer = semis;
+        return q;
+      });
+    },
+  });
+
+  // ------------------------------------------------------------------
+  // Challenge type: spot the Tonnetz move (P, L, R and two-step moves).
+  // The Tonnetz math is duplicated in small form from tonnetz.js (spelling, neighbours, lattice).
+  // ------------------------------------------------------------------
+  const LETTERS = ["C", "D", "E", "F", "G", "A", "B"], LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
+  const ACC = { "-1": "♭", 0: "", 1: "♯" };
+  const MAJ_ROOT = ["C", "D♭", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+  const MIN_ROOT = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "G♯", "A", "B♭", "B"];
+  const accOf = (pc, l) => mod12(pc - LETTER_PC[l] + 6) - 6;
+  const mod12 = (n) => ((n % 12) + 12) % 12;
+
+  // A spelled triad: root pitch class, quality, and root letter index (so the spelling can follow the moves).
+  const startTriad = (root, major) => ({ root, major, li: LETTERS.indexOf((major ? MAJ_ROOT : MIN_ROOT)[root][0]) });
+  const noteName = (pc, l) => { const d = accOf(pc, l); return d in ACC ? LETTERS[l] + ACC[d] : null; };
+  function spell(t) { // [root, third, fifth] names, or null if a double accidental would be needed
+    const names = [[0, 0], [t.major ? 4 : 3, 2], [7, 4]].map(([semis, steps]) => noteName(t.root + semis, (t.li + steps) % 7));
+    return names.includes(null) ? null : names;
+  }
+  const triadLabel = (t) => { const n = spell(t); return n && `${n[0]} ${t.major ? "major" : "minor"}`; };
+  const triadPcs = (t) => [t.root, t.root + (t.major ? 4 : 3), t.root + 7].map(mod12);
+
+  // One P, L or R step. L and R move the root letter a third up or down (see the Tonnetz widget).
+  function step(t, op) {
+    if (op === "P") return { root: t.root, major: !t.major, li: t.li };
+    const up = (op === "L") === t.major || (op === "R" && !t.major);
+    const root = t.major ? mod12(t.root + (op === "R" ? 9 : 4)) : mod12(t.root + (op === "R" ? 3 : 8));
+    return { root, major: !t.major, li: (t.li + (up ? 2 : 5)) % 7 };
+  }
+  const applyOps = (t, ops) => { const chain = [t]; [...ops].forEach((o) => chain.push(step(chain[chain.length - 1], o))); return chain; };
+
+  // Voicing: the first chord near middle C, the second moved by the smallest total motion from it.
+  function voicings(a, b) {
+    let r = 60 + a.root; if (r > 66) r -= 12;
+    const A = [r, r + (a.major ? 4 : 3), r + 7];
+    const pb = triadPcs(b);
+    const near = (pc, m) => m + (mod12(pc - m + 6) - 6);
+    let best = null, bd = Infinity;
+    [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].forEach((p) => {
+      const B = A.map((m, i) => near(pb[p[i]], m));
+      const d = B.reduce((s, m, i) => s + Math.abs(m - A[i]), 0);
+      if (d < bd && new Set(B).size === 3) { bd = d; best = B; }
+    });
+    return [A, best];
+  }
+
+  const DOWN_UP = { 1: "up a semitone", 11: "down a semitone", 2: "up a whole tone", 10: "down a whole tone" };
+  function stepText(a, b, op) {
+    const na = spell(a), nb = spell(b), pa = triadPcs(a), pb = triadPcs(b);
+    const i = pa.findIndex((p) => !pb.includes(p)), j = pb.findIndex((p) => !pa.includes(p));
+    const shared = na.filter((_, k) => pb.includes(pa[k]));
+    return `<b>${op}</b>: ${triadLabel(a)} → ${triadLabel(b)}. ${shared.join(" and ")} stay; ${na[i]} moves ${DOWN_UP[mod12(pb[j] - pa[i])]} to ${nb[j]}.`;
+  }
+
+  // The small Tonnetz patch: nodes are pitch classes (pc = 7i + 4j); up triangles are major, down triangles minor.
+  function patch(chain, spelledAll) {
+    const S = 46, H = S * Math.sqrt(3) / 2, rows = 6, cols = 9;
+    const pos = (i, j) => ({ x: S * (i + j / 2), y: -H * j });
+    const tris = [];
+    for (let j = 0; j < rows; j++) for (let i = -3; i < cols; i++) {
+      const n = [i, j], a = [i + 1, j], b = [i, j + 1], c = [i + 1, j + 1], pc = mod12(7 * i + 4 * j);
+      tris.push({ k: [n, a, b], major: true, root: pc });
+      tris.push({ k: [a, b, c], major: false, root: mod12(pc + 4) });
+    }
+    tris.forEach((t) => {
+      t.pts = t.k.map(([i, j]) => pos(i, j));
+      t.keys = t.k.map((k) => k.join(","));
+      t.cx = t.pts.reduce((s, p) => s + p.x, 0) / 3; t.cy = t.pts.reduce((s, p) => s + p.y, 0) / 3;
+    });
+    const shares = (u, v) => u.keys.filter((k) => v.keys.includes(k));
+    const walk = (t0) => { // follow the chain through adjacent triangles
+      const out = [t0];
+      for (let n = 1; n < chain.length; n++) {
+        const prev = out[out.length - 1];
+        const nx = tris.find((t) => t !== prev && shares(prev, t).length === 2 && t.major === chain[n].major && t.root === chain[n].root);
+        if (!nx) return null;
+        out.push(nx);
+      }
+      return out;
+    };
+    // choose the start triangle closest to the middle of the lattice
+    const mid = { x: S * (cols / 2 - 1), y: -H * (rows / 2) };
+    const starts = tris.filter((t) => t.major === chain[0].major && t.root === chain[0].root)
+      .sort((u, v) => Math.hypot(u.cx - mid.x, u.cy - mid.y) - Math.hypot(v.cx - mid.x, v.cy - mid.y));
+    let path = null;
+    for (const t of starts) { path = walk(t); if (path) break; }
+    const xs = path.flatMap((t) => t.pts.map((p) => p.x)), ys = path.flatMap((t) => t.pts.map((p) => p.y));
+    const pad = 30, cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const w = Math.max(Math.max(...xs) - Math.min(...xs) + 2 * pad, 420), h = Math.max(Math.max(...ys) - Math.min(...ys) + 2 * pad, 200);
+    return { tris, path, shares, view: [cx - w / 2, cy - h / 2, w, h], pos };
+  }
+
+  function drawPatch(stage, chain, names) {
+    const { tris, path, shares, view, pos } = patch(chain);
+    const s = svg("svg", { viewBox: view.join(" "), role: "img", "aria-label": `Tonnetz patch: ${names.join(" to ")}` }, stage);
+    const [vx, vy, vw, vh] = view;
+    const seen = new Set();
+    const colors = ["#2f6fdf", "#8a8f98", "#e0702b"];
+    const fillOf = (idx) => (idx === 0 ? colors[0] : idx === path.length - 1 ? colors[2] : colors[1]);
+    tris.forEach((t) => {
+      if (!path.some((q) => Math.hypot(q.cx - t.cx, q.cy - t.cy) < 1.9 * 46 * 0.58 * 2)) return; // only the neighbourhood of the move
+      const idx = path.indexOf(t);
+      svg("polygon", { points: t.pts.map((p) => `${p.x},${p.y}`).join(" "), fill: idx >= 0 ? fillOf(idx) : "none",
+        opacity: idx >= 0 ? 0.3 : 1, stroke: "#c3cad2", "stroke-width": 1 }, s);
+    });
+    // shared edges between consecutive triangles, drawn thick
+    for (let n = 1; n < path.length; n++) {
+      const [k1, k2] = shares(path[n - 1], path[n]);
+      const p1 = path[n].pts[path[n].keys.indexOf(k1)], p2 = path[n].pts[path[n].keys.indexOf(k2)];
+      svg("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: "#1f2933", "stroke-width": 4, "stroke-linecap": "round" }, s);
+    }
+    // note nodes: spelled names for the notes of the triads, plain names for the rest
+    const spelledPc = new Map();
+    chain.forEach((t) => spell(t).forEach((n, k) => spelledPc.set(triadPcs(t)[k], n)));
+    path.forEach((t) => t.keys.forEach((k, m) => {
+      if (seen.has(k)) return; seen.add(k);
+      const p = t.pts[m], pc = mod12(7 * t.k[m][0] + 4 * t.k[m][1]);
+      svg("circle", { cx: p.x, cy: p.y, r: 13, fill: "#fff", stroke: "#1f2933", "stroke-width": 1.5 }, s);
+      svg("text", { x: p.x, y: p.y + 4, "text-anchor": "middle", "font-size": 12, "font-weight": 700, text: spelledPc.get(pc) || M.pcName(pc) }, s);
+    }));
+    const lbl = (idx, text) => svg("text", { x: view[0] + 8, y: view[1] + 18 + idx * 16, "font-size": 11, "font-weight": 700, fill: idx === 0 ? colors[0] : colors[2], text }, s);
+    lbl(0, `1: ${names[0]}`);
+    lbl(1, `2: ${names[names.length - 1]}`);
+  }
+
+  const TM_LEVELS = {
+    easy: ["P", "L", "R"],
+    medium: ["P", "L", "R", "LR", "RL"],
+    hard: ["P", "L", "R", "PL", "PR", "LP", "LR", "RP", "RL"],
+  };
+  const TM_TITLE = {
+    P: "Parallel: same root, major ↔ minor", L: "Leading-tone exchange", R: "Relative: major ↔ its relative minor",
+  };
+
+  function moveQuestion(ops, mode) {
+    let chain, names, tries = 0;
+    do { // random start; retry if any chord needs a double accidental
+      chain = applyOps(startTriad(Math.floor(Math.random() * 12), Math.random() < 0.5), ops);
+      names = chain.map(triadLabel);
+      tries++;
+    } while (names.some((n) => !n) && tries < 200);
+    const a = chain[0], b = chain[chain.length - 1];
+    const [VA, VB] = voicings(a, b);
+    return {
+      ops, mode, chain,
+      prompt: `The first chord is ${names[0]}. Which move led to the second?`,
+      play() {
+        const fa = VA.map(M.midiToHz), fb = VB.map(M.midiToHz);
+        if (mode === "broken") { M.sequence(fa, { step: 0.22, dur: 0.9, gain: 0.2 }); M.sequence(fb, { step: 0.22, dur: 1.2, gain: 0.2, at: 1.3 }); }
+        else { M.chord(fa, { dur: 1.2, gain: 0.3 }); M.chord(fb, { dur: 1.5, gain: 0.3, at: 1.4 }); }
+      },
+      draw(stage, revealed) {
+        stage.innerHTML = "";
+        if (!revealed) { el("div", { class: "mf-ch-from", html: `<b>${names[0]}</b> → ?` }, stage); return; }
+        drawPatch(stage, chain, names);
+      },
+      explain() {
+        const steps = [...ops].map((op, i) => stepText(chain[i], chain[i + 1], op));
+        return ops.length === 1 ? steps[0] : `${ops.split("").join(" then ")}: ${steps.join(" ")}`;
+      },
+    };
+  }
+
+  define("tonnetz-moves", {
+    title: "Spot the Tonnetz move",
+    tall: true,
+    intro: "Two triads will play, one after the other. The first is named; name the move that took it to the second. A round is a handful of questions; choose the moves and the sound first.",
+    settings: [
+      { id: "level", label: "Moves", initial: "easy", options: [
+        { value: "easy", label: "Easy · P L R" }, { value: "medium", label: "Medium · + LR RL" }, { value: "hard", label: "Hard · all two-step" }] },
+      { id: "sound", label: "Sound", initial: "block", options: [
+        { value: "block", label: "Block chords" }, { value: "broken", label: "Broken chords" }] },
+    ],
+    round(settings, length) {
+      const pool = TM_LEVELS[settings.level];
+      const picks = [];
+      while (picks.length < length) {
+        const bag = shuffle(pool.slice());
+        if (picks.length && bag[0] === picks[picks.length - 1]) bag.push(bag.shift());
+        picks.push(...bag);
+      }
+      return picks.slice(0, length).map((ops) => {
+        const q = moveQuestion(ops, settings.sound);
+        q.choices = pool.map((o) => ({ id: o, label: o, title: o.length === 1 ? TM_TITLE[o] : `${o[0]} then ${o[1]}` }));
+        q.answer = ops;
         return q;
       });
     },

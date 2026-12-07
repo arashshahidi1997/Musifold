@@ -1,0 +1,56 @@
+---
+title: "Practice: Spot the Tonnetz Move"
+subtitle: "A short ear-training round on the Tonnetz"
+draft: true
+format:
+  html:
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/challenge.js"></script>
+  revealjs:
+    output-file: tonnetz-moves-slides.html
+    slide-number: true
+    scrollable: true
+    smaller: true
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/challenge.js"></script>
+---
+
+# Spot the Tonnetz move
+
+## How it works
+
+On the Tonnetz, two triads that share an edge share two notes. Three moves cross an edge: **P** (parallel: C major ↔ C minor), **L** (leading-tone exchange: C major ↔ E minor) and **R** (relative: C major ↔ A minor). In a round two triads play one after the other, and the first one is named. You pick the move that led to the second. After you answer, both triads light up on a small Tonnetz patch, with the shared edge drawn thick.
+
+- **Moves** sets what can come up: P, L and R; those plus the two-step moves LR and RL; or all the two-step moves. A two-step move such as **LR** applies L, then R, and only the first and last triads sound.
+- **Sound** sets whether each triad is played as a block or broken upward.
+- Changing either setting starts the round over. Nothing is saved between rounds.
+
+Turn your sound on first. The [Tonnetz page](../fundamentals/fundamentals.qmd) shows the lattice; for the interval round, see [Name the interval](intervals.qmd).
+
+## A round
+
+::: {.mf-widget data-widget="challenge" data-type="tonnetz-moves" data-length="10"}
+[Interactive challenge: ten "spot the Tonnetz move" questions with sound. It needs JavaScript.]{.mf-noscript}
+:::
+
+---
+
+## Hints
+
+Listen for the one note that moves; the other two stay put.
+
+| Move | What moves, from a major triad | From a minor triad |
+|---|---|---|
+| **P** | the third, down a semitone | the third, up a semitone |
+| **L** | the root, down a semitone | the fifth, up a semitone |
+| **R** | the fifth, up a whole tone | the root, down a whole tone |
+
+P is the smallest, closest change in colour (same root). L sounds like a step to a mediant; R like the move to the relative key.

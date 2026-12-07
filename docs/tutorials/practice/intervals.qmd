@@ -56,3 +56,5 @@ Sing the first note, then the second, and compare with songs you know.
 | 12 | octave | *Over the Rainbow* |
 
 Wide intervals sound open and empty when played together; seconds and sevenths sound rough.
+
+Next challenge: [Spot the Tonnetz move](tonnetz-moves.qmd), two triads in a row and which move connects them.
