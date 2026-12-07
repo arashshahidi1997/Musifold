@@ -27,7 +27,7 @@ git-annex) are in `CLAUDE.md`.
 
 - Standing manager: `musifold-manager`.
 - Work sessions: `musifold-<unit> · <item>`, for example `musifold-guitar · hub + cluster pages`.
-  Units are those in `.claude/manager.yml`: fundamentals, guitar, core, site, research, meta.
+  Units are those in `.claude/manager.yml`: fundamentals, guitar, app, core, site, research, meta.
 - Opener: read the handoff named in the kickoff by its path (`handoffs/handoff-…md`), then `CLAUDE.md`.
   Wrap: the `projio-workflow:session-wrap` skill: commit by path, write a handoff in `handoffs/` from the
   `projio-workflow:manager-setup` template `templates/handoff.md` (series = the unit), and send the core's
@@ -61,7 +61,8 @@ session. Relay it to the session concerned.
 | Unit | State lives in |
 |---|---|
 | fundamentals | `docs/tutorials/fundamentals/fundamentals.qmd` (published) and its widgets `acoustics.js`, `scales.js`, `tonnetz.js` (the Tonnetz also runs on the home page) |
-| guitar | `docs/tutorials/guitar-harmony/` (draft: the 21-lesson `guitar-harmony.qmd`, the move-map hub `map.qmd`), widgets `guitar.js`, `guitar-chords.js`, `move-graph.js` (the map's nodes, edges, paths and songs are data at the top of that file) |
+| guitar | `docs/tutorials/guitar-harmony/` (published: the move-map hub `map.qmd` and the five cluster lessons), widgets `guitar.js`, `guitar-chords.js`, `move-graph.js` (the map's nodes, edges, paths and songs are data at the top of that file) |
+| app | `docs/tutorials/practice/` (draft pages, first `intervals.qmd`) and `docs/assets/widgets/challenge.js` (the `Musifold.challenge` shell and its types); a prototype of the parked app idea, draft until the user decides |
 | core | `docs/assets/musifold.js` and `musifold.css`, shared by every widget |
 | site | `docs/_quarto.yml`, `docs/index.qmd`, `home.css`, `favicon.svg`, `.github/workflows/gh-pages.yml`; the deploy's state is `gh run list` |
 | research | `papers/` (private book and paper excerpts, converted with lab docling on gamma2) and `answers/` (quote-checked claims); both gitignored. `inbox/` is the user's scratch |

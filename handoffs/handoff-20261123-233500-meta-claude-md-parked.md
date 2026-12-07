@@ -3,7 +3,7 @@ title: "meta · CLAUDE.md + parked list"
 date: 2026-11-23
 timestamp: 20261123-233500
 series: "meta"
-status: open
+status: consumed
 git_commit: "65627bb"
 refs: ["handoff-20261119-020800-manager-setup.md", "handoff-20261123-230000-guitar-hub-clusters.md"]
 ---

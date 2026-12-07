@@ -3,7 +3,7 @@ title: "guitar · widget bugs + listen-through"
 date: 2026-11-24
 timestamp: 20261124-120000
 series: "guitar"
-status: open
+status: consumed
 git_commit: "eed3240"
 refs: ["handoff-20261123-230000-guitar-hub-clusters.md"]
 ---
