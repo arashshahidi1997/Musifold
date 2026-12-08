@@ -71,3 +71,26 @@ flamenco.
 [Songs: Sultans of Swing, Hit the Road Jack, California Dreamin'. They play in the interactive version, which needs JavaScript.]{.mf-noscript}
 :::
 
+## Modal swaps {#modal-swaps}
+
+Each mode has one chord that gives it away. Swap that chord in against the tonic
+and you hear the mode at once. The **signature chord** is the major chord that contains
+the mode's characteristic note:
+
+| Mode | Swap | Example | Characteristic note |
+|---|---|---|---|
+| Dorian | i → IV | Am → D | natural 6 (F♯ in A) |
+| Lydian | I → II | C → D | ♯4 (F♯ in C) |
+| Phrygian | i → ♭II | Am → B♭ | ♭2 (B♭ in A) |
+
+On the neck Lydian and Phrygian are **slides**: the tonic shape moves up two frets or one fret. Dorian's
+IV is the usual one-string-over move ([One string over](fifth-motion.html#one-string-over)).
+
+---
+
+::: {.mf-widget data-widget="progression" data-position="5" data-loop="" data-presets="Dorian = Am D Am D | i IV i IV | F♯ in the D chord is the natural 6th of A.; Lydian = C D C D | I II I II | F♯ in the D chord is the ♯4 of C.; Phrygian = Am B♭ Am B♭ | i ♭II i ♭II | B♭ is the ♭2 of A: a half-step slide."}
+[Interactive figure: the signature chords of Dorian, Lydian and Phrygian. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** play each preset and hum the tonic over it. For ♭II compare the
+[Neapolitan](fifth-motion.html#ii-v-i), the same chord used as a cadence.

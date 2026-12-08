@@ -77,9 +77,6 @@ top* on any fretboard to flip them all.
 
 <!--
 Parked ideas (not on the map until they have a lesson):
-- Common-tone diminished: C – C°7 – C
-- Modal "signature" chords: Dorian i–IV, Lydian I–II, Phrygian i–♭II
-- Backdoor progression: iv7 – ♭VII7 – I
 - Pedal point and walking bass lines; slash chords and inversions
 - Minor circle of fifths: i – iv – ♭VII – ♭III – ♭VI – ii° – V – i
 - Strummed audio (strings staggered)

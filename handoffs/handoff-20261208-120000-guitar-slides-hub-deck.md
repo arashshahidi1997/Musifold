@@ -3,7 +3,7 @@ title: "guitar · slides + hub deck"
 date: 2026-12-08
 timestamp: 20261208-120000
 series: "guitar"
-status: open
+status: consumed
 git_commit: "HEAD"
 refs: ["handoff-20261206-210000-guitar-publish-split-slides.md"]
 ---

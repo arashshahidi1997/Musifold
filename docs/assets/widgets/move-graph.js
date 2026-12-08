@@ -9,11 +9,11 @@
 
   // ---------------------------------------------------------------- clusters
   const CLUSTERS = {
-    space: { name: "Space", sub: "where notes live", color: "#52606d", box: [10, 34, 140, 426] },
-    hold: { name: "Hold & step", sub: "2 voices hold, 1 steps", color: "#2a9d6f", box: [165, 34, 170, 426] },
+    space: { name: "Space", sub: "where notes live", color: "#52606d", box: [10, 34, 140, 466] },
+    hold: { name: "Hold & step", sub: "2 voices hold, 1 steps", color: "#2a9d6f", box: [165, 34, 170, 466] },
     fifth: { name: "Fifth motion", sub: "the root falls a 5th", color: "#2f6fdf", box: [350, 34, 260, 262] },
-    sym: { name: "Symmetry moves", sub: "nearly even chords", color: "#a347c4", box: [350, 306, 260, 154] },
-    par: { name: "Parallel slides", sub: "the whole shape moves", color: "#e0702b", box: [625, 34, 165, 426] },
+    sym: { name: "Symmetry moves", sub: "nearly even chords", color: "#a347c4", box: [350, 306, 260, 194] },
+    par: { name: "Parallel slides", sub: "the whole shape moves", color: "#e0702b", box: [625, 34, 165, 466] },
   };
 
   // ---------------------------------------------------------------- nodes
@@ -48,30 +48,36 @@
     // Fifth motion
     { id: "cadence", label: "V→I & cadences", c: "fifth", x: 415, y: 90, lesson: "fifth-motion.html#cadences",
       sig: "root −5th", idea: "V→I is the strongest close, IV→I the 'amen', V→vi deceptive, and ending on V a half cadence.", neck: "Root: same fret, one string over.", demo: "C F G7 C | I IV V7 I" },
-    { id: "guide", label: "Guide tones", c: "fifth", x: 545, y: 90, lesson: "fifth-motion.html#guide-tones",
+    { id: "guide", label: "Guide tones", c: "fifth", x: 545, y: 88, lesson: "fifth-motion.html#guide-tones",
       sig: "7th → 3rd, −1", idea: "The 3rd and 7th carry a 7th chord. Moving by fifths, each chord's 7th falls a half step to the next chord's 3rd, and the other guide tone holds.", neck: "Three-note shells that move by one fret.", demo: "Dm7 G7 Cmaj7 | ii7 V7 Imaj7", shell: true },
-    { id: "iiVI", label: "ii–V–I", c: "fifth", x: 545, y: 145, lesson: "fifth-motion.html#ii-v-i",
+    { id: "iiVI", label: "ii–V–I", c: "fifth", x: 545, y: 132, lesson: "fifth-motion.html#ii-v-i",
       sig: "2 fifth moves", idea: "The core of functional harmony. In minor, ii is half-diminished: iiø7–V7–i.", neck: "Roots: A string, then E string, then A string.", demo: "Dm7 G7 Cmaj7 | ii7 V7 Imaj7" },
-    { id: "secdom", label: "Secondary dominants", c: "fifth", x: 545, y: 200, lesson: "fifth-motion.html#secondary-dominants",
+    { id: "secdom", label: "Secondary dominants", c: "fifth", x: 545, y: 176, lesson: "fifth-motion.html#secondary-dominants",
       sig: "+1 leading tone", idea: "Any chord can be approached by its own V7. That adds one note from outside the key, which leads into the target.", neck: "Make the chord a fifth above the target dominant.", demo: "C E7 Am A7 Dm G7 C | I V7/vi vi V7/ii ii V7 I" },
     { id: "circle", label: "Circle sequences", c: "fifth", x: 415, y: 150, lesson: "fifth-motion.html#circles-of-fifths",
       sig: "chain of 5ths", idea: "Chained fifth moves (iii–vi–ii–V–I) pull steadily toward home.", neck: "Roots zig-zag between the E and A strings, drifting down.", demo: "Em7 Am7 Dm7 G7 Cmaj7 | iii7 vi7 ii7 V7 Imaj7" },
-    { id: "chain", label: "Dominant chain", c: "fifth", x: 545, y: 255, lesson: "fifth-motion.html#dominant-chain",
+    { id: "chain", label: "Dominant chain", c: "fifth", x: 545, y: 220, lesson: "fifth-motion.html#dominant-chain",
       sig: "V7→I→I7→…", idea: "Turn each tonic into a dominant 7th and resolve again, through all twelve keys.", neck: "Alternate E-string and A-string 7th shapes.", demo: "G7 C C7 F F7 B♭ B♭7 E♭ | V7 I V7/IV IV V7/♭VII ♭VII V7 I" },
     { id: "blues", label: "12-bar blues", c: "fifth", x: 415, y: 210, lesson: "fifth-motion.html#twelve-bar-blues",
       sig: "all dominant 7ths", idea: "I7, IV7 and V7 over twelve bars. Even the tonic is a dominant 7th, so the usual rules are broken on purpose.", neck: "Three 7th shapes in one position." },
     { id: "neapolitan", label: "Neapolitan ♭II", c: "fifth", x: 415, y: 270, lesson: "fifth-motion.html#ii-v-i",
       sig: "♭II for ii", idea: "A major triad on the lowered 2nd (D♭ in C minor) in place of ii, usually with the 3rd in the bass (N6).", neck: "A barre a half step above the tonic.", demo: "Cm D♭/F@x8666x G7 Cm | i ♭II6 V7 i" },
 
+    { id: "backdoor", label: "Backdoor", c: "fifth", x: 545, y: 264, lesson: "fifth-motion.html#backdoor",
+      sig: "borrowed ii–V → I", idea: "iv7 → ♭VII7 → I (Fm7 B♭7 Cmaj7 in C): a ii–V that points at ♭VII, then the root steps up a whole step to the tonic instead of falling a fifth.", neck: "A 7th shape, then the same shape a whole step below the tonic.", demo: "Fm7 B♭7 Cmaj7 | iv7 ♭VII7 Imaj7", shell: true },
+
     // Symmetry
     { id: "mediant", label: "Chromatic mediants", c: "sym", x: 415, y: 358, lesson: "symmetry.html#mediant-moves",
       sig: "1 hold · 2 step", idea: "Triads are closest to their major-third transpositions (Tymoczko §3.10). I→III and I→♭VI keep one note and move two by step, which gives a cinematic lift.", neck: "Slide the same barre shape ±4 or −3 frets.", demo: "C E C A♭ C | I III I ♭VI I" },
     { id: "tritone", label: "Tritone sub", c: "sym", x: 545, y: 358, lesson: "symmetry.html#tritone-substitution",
       sig: "keeps the tritone", idea: "7th chords are closest to their minor-third and tritone transpositions. D♭7 keeps G7's B and F, so it can replace it, and the bass slides down a half step.", neck: "Same 7th shape, six frets away.", demo: "Dm7 D♭7 Cmaj7 | ii7 ♭II7 Imaj7", shell: true },
-    { id: "dim7", label: "°7: 4 resolutions", c: "sym", x: 415, y: 428, lesson: "symmetry.html#symmetric-chords",
+    { id: "dim7", label: "°7: 4 resolutions", c: "sym", x: 415, y: 413, lesson: "symmetry.html#symmetric-chords",
       sig: "every 3 frets", idea: "Stacked minor thirds: the same four notes every 3 frets, and each can be a leading tone, so it resolves to four keys. B° is G7 without the G.", neck: "Slide the shape by 3 frets." , demo: "G G♯dim7 Am7 | I ♯i°7 ii7" },
-    { id: "aug", label: "Aug: 3 resolutions", c: "sym", x: 545, y: 428, lesson: "symmetry.html#symmetric-chords",
+    { id: "aug", label: "Aug: 3 resolutions", c: "sym", x: 545, y: 413, lesson: "symmetry.html#symmetric-chords",
       sig: "every 4 frets", idea: "Stacked major thirds repeat every 4 frets. As V+, the raised 5th pushes up to the tonic's 3rd.", neck: "Slide the shape by 4 frets.", demo: "C G Gaug C | I V V+ I" },
+
+    { id: "ctdim", label: "Common-tone °7", c: "sym", x: 415, y: 468, lesson: "symmetry.html#common-tone-diminished",
+      sig: "1 hold · 2 step −1", idea: "C → C°7 → C: the root is the common tone and stays, while E and G slip down a half step and return. The chord decorates the tonic instead of resolving.", neck: "Slide the °7 shape in 3-fret steps until it holds the tonic's note.", demo: "C C°7 C | I I°7 I" },
 
     // Parallel slides
     { id: "flat7", label: "♭VII rock", c: "par", x: 707, y: 90, lesson: "parallel.html#flat-vii-and-flat-vi",
@@ -80,10 +86,12 @@
       sig: "shape slides +2, +2", idea: "Two borrowed major chords climbing in whole steps to the tonic: a triumphant cadence.", neck: "The same barre, up two frets, twice.", demo: "C A♭ B♭ C | I ♭VI ♭VII I" },
     { id: "andalusian", label: "Andalusian", c: "par", x: 707, y: 230, lesson: "parallel.html#andalusian-cadence",
       sig: "bass steps down", idea: "i–♭VII–♭VI–V: a bass stepping down the minor scale to a major V whose leading tone pulls home.", neck: "The same shape stepping down the neck.", demo: "Am G F E | i ♭VII ♭VI V" },
+    { id: "modal", label: "Modal swaps", c: "par", x: 707, y: 300, lesson: "parallel.html#modal-swaps",
+      sig: "signature chord", idea: "Each mode has a chord that gives it away: Dorian i–IV (Am D), Lydian I–II (C D), Phrygian i–♭II (Am B♭). Lydian and Phrygian are slides of one or two frets.", neck: "Slide the tonic shape up one or two frets.", demo: "Am D Am D | i IV i IV" },
   ];
 
-  // Parked (not on the published map until they have a lesson): Common-tone °7 (C → C°7 → C),
-  // Modal swaps (Dorian i–IV, Lydian I–II, Phrygian i–♭II), Backdoor (iv7 → ♭VII7 → I).
+  // Parked (no lesson yet, so not on the map): pedal point and walking bass, slash chords and
+  // inversions, the minor circle of fifths (see PARKED.md).
 
   // ---------------------------------------------------------------- edges
   // n = needs (prerequisite → move), v = variant of, s = same mechanism
@@ -95,6 +103,8 @@
     ["roles", "cliche", "n"], ["guide", "tritone", "n"], ["cadence", "dim7", "n"], ["keymap", "andalusian", "n"],
     ["keymap", "flat7", "n"], ["thirdsub", "popaxis", "n"], ["cadence", "popaxis", "n"], 
     ["iiVI", "neapolitan", "v"], ["dim7", "aug", "v"], ["flat7", "flat67", "v"], ["iv", "flat67", "v"],
+    ["cadence", "backdoor", "n"], ["dim7", "ctdim", "n"], ["keymap", "modal", "n"],
+    ["iiVI", "backdoor", "v"], ["flat7", "modal", "v"], ["flat7", "backdoor", "s"], ["neapolitan", "modal", "s"],
     ["mediant", "tritone", "s"], ["tritone", "dim7", "s"], ["mediant", "aug", "s"], ["thirdsub", "tritone", "s"],
     ["iv", "cliche", "s"], ["secdom", "mediant", "s"], ["sus", "guide", "s"], ["neapolitan", "tritone", "s"],
   ];
@@ -107,16 +117,20 @@
   // ---------------------------------------------------------------- paths
   const PATHS = [
     { name: "Foundations", nodes: ["intervals", "octaves", "keymap", "caged", "roles"], note: "Learn the neck as a grid before learning moves." },
-    { name: "Rock & pop", nodes: ["keymap", "cadence", "flat7", "flat67", "iv", "secdom", "mediant", "popaxis", "blues", "andalusian"], note: "Three-chord songs, borrowed chords and the loops behind pop." },
-    { name: "Jazz", nodes: ["keymap", "cadence", "guide", "iiVI", "secdom", "circle", "tritone", "dim7", "cliche", "chain"], note: "Guide tones first, then substitutions." },
+    { name: "Rock & pop", nodes: ["keymap", "cadence", "flat7", "flat67", "iv", "secdom", "mediant", "popaxis", "blues", "andalusian", "modal"], note: "Three-chord songs, borrowed chords and the loops behind pop." },
+    { name: "Jazz", nodes: ["keymap", "cadence", "guide", "iiVI", "secdom", "circle", "backdoor", "tritone", "dim7", "ctdim", "cliche", "chain"], note: "Guide tones first, then substitutions." },
     { name: "Classical & film", nodes: ["cadence", "sus", "iiVI", "neapolitan", "plr", "thirdsub", "mediant", "dim7", "aug"], note: "Cadences, suspensions and the cinematic third relations." },
   ];
 
   // ---------------------------------------------------------------- songs
   // Progressions are the documented chords; "shown in" marks a transposition.
   const SONGS = [
-    { title: "Creep", artist: "Radiohead", where: "verse loop, G major", chords: "G B C Cm", labels: "I III IV iv", nodes: ["secdom", "mediant", "iv"],
-      note: "B is III (the V of vi) and a chromatic mediant; C → Cm is the borrowed iv. Three moves in one loop." },
+    { title: "Creep", artist: "Radiohead", where: "verse loop, G major", chords: "G B C Cm", labels: "I III IV iv", nodes: ["secdom", "mediant", "iv", "plr"],
+      note: "B is III (the V of vi) and a chromatic mediant; C → Cm is the borrowed iv, and also the parallel move P (the 3rd drops a half step; Capuzzo 2004, Ex. 7). Four moves in one loop." },
+    { title: "Lay Lady Lay", artist: "Bob Dylan", where: "verse, A major (chords as in Capuzzo 2004, Ex. 7)", chords: "A C♯m G Bm", labels: "I iii ♭VII ii", nodes: ["plr"],
+      note: "A → C♯m and G → Bm are both leading-tone exchanges: the root drops a half step (A → G♯, G → F♯) and two notes hold." },
+    { title: "Shake the Disease", artist: "Depeche Mode", where: "chorus, F minor (the pair Fm → D♭, from Capuzzo 2004, Ex. 2)", chords: "Fm D♭", labels: "i ♭VI", nodes: ["plr"],
+      note: "Fm → D♭ is a leading-tone exchange: F and A♭ hold, C falls to D♭. A synth-based loop, so it plays only roughly on guitar." },
     { title: "La Bamba", artist: "Ritchie Valens", where: "chorus, C major", chords: "C F G", labels: "I IV V", nodes: ["cadence", "keymap"] },
     { title: "Autumn Leaves", artist: "Kosma / Prévert", where: "A section, G minor", chords: "Cm7 F7 B♭maj7 E♭maj7 Am7b5 D7 Gm", labels: "iv7 ♭VII7 ♭IIImaj7 ♭VImaj7 iiø7 V7 i", nodes: ["circle", "iiVI", "guide"],
       note: "A full circle of fifths: two ii–V–I's, one major and one minor." },
@@ -198,7 +212,7 @@
       draw(); card();
     });
 
-    const W = 800, H = 470;
+    const W = 800, H = 510;
     const s = canvas(root, W, H);
     s.style.maxHeight = "520px";
     // On a phone the 800-wide map would shrink to ~4px text: keep it at least 640px wide and let it scroll sideways.

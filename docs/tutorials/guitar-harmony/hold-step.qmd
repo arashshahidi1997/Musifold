@@ -54,6 +54,12 @@ sound so smooth. On the neck, **one finger moves and the rest stay**.
 
 **Try:** play each preset and watch which note moves (orange line) and which two hold (gold rings).
 
+---
+
+::: {.mf-widget data-widget="songs" data-moves="plr"}
+[Songs: Creep (C → Cm, the parallel move), Lay Lady Lay (A → C♯m and G → Bm, leading-tone exchanges), Shake the Disease (Fm → D♭, a leading-tone exchange). They play in the interactive version, which needs JavaScript.]{.mf-noscript}
+:::
+
 ## Third substitution {#third-substitution}
 
 Swap a chord for the one **a third away**: it shares two notes, so it can

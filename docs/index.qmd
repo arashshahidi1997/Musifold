@@ -73,6 +73,7 @@ progressions that make music move.
 [A move map · 5 lesson pages · playable fretboards · page and slides]{.mf-meta}
 
 [Read](tutorials/guitar-harmony/map.qmd){.btn .btn-sm .btn-primary}
+[Slides](tutorials/guitar-harmony/map-slides.html){.btn .btn-sm .btn-outline-secondary}
 :::
 
 :::

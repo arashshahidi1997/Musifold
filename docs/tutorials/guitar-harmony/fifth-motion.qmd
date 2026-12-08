@@ -127,6 +127,25 @@ The core progression of functional harmony, and the variations worth knowing:
 [Songs: Autumn Leaves, April in Paris. They play in the interactive version, which needs JavaScript.]{.mf-noscript}
 :::
 
+## The backdoor progression {#backdoor}
+
+A ii–V–I with the **minor iv** in place of ii: **iv7 → ♭VII7 → I** (Fm7 →
+B♭7 → Cmaj7 in C). Fm7 – B♭7 is itself a ii–V, but one that points at B♭, the
+chord a **whole step below** C. B♭7 does not fall a fifth to I: it steps up
+a whole step, and its 7th (A♭) and 5th (F) fall to G and E, the 5th and 3rd of C.
+
+It is called the *backdoor* because it enters the tonic from the side:
+both chords are borrowed from C minor ([Borrowed iv](hold-step.html#borrowed-iv), [♭VII and ♭VI](parallel.html#flat-vii-and-flat-vi)).
+
+---
+
+::: {.mf-widget data-widget="progression" data-voicing="shell" data-shells="toggle" data-presets="Backdoor = Fm7 B♭7 Cmaj7 | iv7 ♭VII7 Imaj7 | Fm7 – B♭7 is a ii–V in B♭, and B♭7 then steps up a whole step to C.; Front door = Dm7 G7 Cmaj7 | ii7 V7 Imaj7 | The usual ii–V–I, for comparison."}
+[Interactive figure: the backdoor ii–V next to the front-door ii–V–I. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** play both presets; the last chord is the same, but the root arrives from
+a whole step below instead of a fifth above.
+
 ## Secondary dominants {#secondary-dominants}
 
 Any chord can be approached by **its own V7**. II–V–I ([ii–V–I](#ii-v-i)) and the

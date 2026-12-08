@@ -6,9 +6,6 @@ Ideas that are not started. The project follows "always complete, never finished
 
 Not on the published move map until they have a lesson (also noted in comments in `docs/assets/widgets/move-graph.js` and `docs/tutorials/guitar-harmony/map.qmd`).
 
-- 2026-11-23, planned node: **Common-tone diminished**, C – C°7 – C.
-- 2026-11-23, planned node: **Modal swaps**, the "signature" chords: Dorian i–IV, Lydian I–II, Phrygian i–♭II.
-- 2026-11-23, planned node: **Backdoor progression**, iv7 – ♭VII7 – I.
 - 2026-11-23, map comment: pedal point and walking bass lines.
 - 2026-11-23, map comment: slash chords and inversions.
 - 2026-11-23, map comment: the minor circle of fifths, i – iv – ♭VII – ♭III – ♭VI – ii° – V – i.
@@ -17,8 +14,7 @@ Not on the published move map until they have a lesson (also noted in comments i
 
 - 2026-11-23, map comment: strummed audio (strings staggered); for now the sound is a simple pluck.
 - 2026-11-23, map comment: when ready, remove `draft: true` and add the cluster pages to the navbar and `docs/index.qmd` (the user decides when).
-- 2026-11-23, guitar handoff: a slide deck for the hub (`map.qmd`); today the map exists only as a page.
-- 2026-11-23, guitar handoff: no documented song yet for *Neighbour triads* or *Third substitution* (none to be invented).
+- 2026-11-23, guitar handoff: no documented song yet for *Third substitution* (none to be invented; research found only medium/low candidates, see handoff-20261208-010000-research-songs-similar-projects.md).
 
 ## Other instruments
 

@@ -63,6 +63,27 @@ three ways.
 [Songs: Bennie and the Jets. They play in the interactive version, which needs JavaScript.]{.mf-noscript}
 :::
 
+## Common-tone diminished {#common-tone-diminished}
+
+A **diminished 7th** can also decorate a chord that does not move. Play
+**C → C°7 → C**: the root C is the **common tone** and stays put, while the
+other notes slip down a half step and come back. C°7 is C E♭ G♭ A, so against
+the C triad (C E G) the E falls to E♭ and the G falls to G♭.
+
+Nothing resolves and no key changes: the chord just leans away and returns.
+Because the shape is symmetric, the same four notes are also E♭°7, G♭°7 and
+A°7 ([Symmetric chords](#symmetric-chords)), so you can **slide the shape in
+3-fret steps** to find the one that holds your tonic's note.
+
+---
+
+::: {.mf-widget data-widget="progression" data-position="5" data-presets="Major = C C°7 C | I I°7 I | The root C holds, and E and G slip down a half step.; Minor = Cm C°7 Cm | i i°7 i | Only the 5th changes: G falls to G♭.; Longer = C C°7 C F C | I I°7 I IV I | The same lean away from the tonic, then on to IV."}
+[Interactive figure: a common-tone diminished 7th between two tonic chords. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** play *Major* and watch the gold ring on the held C, then compare with the
+passing chord in [Symmetric chords](#symmetric-chords), which does resolve.
+
 ## Tritone substitution {#tritone-substitution}
 
 G7 and **D♭7** share the same two guide tones: **B (= C♭) and F**, the
