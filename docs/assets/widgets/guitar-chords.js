@@ -34,15 +34,23 @@
   // [semitones, letter steps, degree label]
   const R = [0, 0, "R"], M2 = [2, 1, "2"], m3 = [3, 2, "♭3"], M3 = [4, 2, "3"], P4 = [5, 3, "4"],
     d5 = [6, 4, "♭5"], P5 = [7, 4, "5"], A5 = [8, 4, "♯5"], M6 = [9, 5, "6"], d7 = [9, 6, "♭♭7"],
-    m7 = [10, 6, "♭7"], M7 = [11, 6, "7"];
+    m7 = [10, 6, "♭7"], M7 = [11, 6, "7"],
+    // upper extensions (semitones above the root, so 9 = 14)
+    m9 = [13, 1, "♭9"], M9 = [14, 1, "9"], A9 = [15, 1, "♯9"], P11 = [17, 3, "11"], A11 = [18, 3, "♯11"], M13 = [21, 5, "13"];
   const QUAL = {
     "": [R, M3, P5], m: [R, m3, P5], 7: [R, M3, P5, m7], maj7: [R, M3, P5, M7], m7: [R, m3, P5, m7],
     m7b5: [R, m3, d5, m7], dim: [R, m3, d5], dim7: [R, m3, d5, d7], aug: [R, M3, A5],
     sus4: [R, P4, P5], sus2: [R, M2, P5], 6: [R, M3, P5, M6], m6: [R, m3, P5, M6],
     mmaj7: [R, m3, P5, M7], "7sus4": [R, P4, P5, m7],
+    maj9: [R, M3, P5, M7, M9], m9: [R, m3, P5, m7, M9], 9: [R, M3, P5, m7, M9],
+    m11: [R, m3, P5, m7, M9, P11], 11: [R, M3, P5, m7, M9, P11],
+    13: [R, M3, P5, m7, M9, M13], m13: [R, m3, P5, m7, M9, M13], "6/9": [R, M3, P5, M6, M9],
+    "7#9": [R, M3, P5, m7, A9], "7b9": [R, M3, P5, m7, m9], "7#11": [R, M3, P5, m7, A11],
+    "maj7#11": [R, M3, P5, M7, A11],
   };
-  const ALIAS = { "ø7": "m7b5", "ø": "m7b5", "m7♭5": "m7b5", "°": "dim", "°7": "dim7", "+": "aug", "m(maj7)": "mmaj7", M7: "maj7" };
-  const SHOW = { "": "", m: "m", m7b5: "m7♭5", dim: "°", dim7: "°7", aug: "+", mmaj7: "m(maj7)" };
+  const ALIAS = {
+    "7♯9": "7#9", "7♭9": "7b9", "7♯11": "7#11", "maj7♯11": "maj7#11", M9: "maj9", "69": "6/9", "6add9": "6/9", "ø7": "m7b5", "ø": "m7b5", "m7♭5": "m7b5", "°": "dim", "°7": "dim7", "+": "aug", "m(maj7)": "mmaj7", M7: "maj7" };
+  const SHOW = { "": "", m: "m", m7b5: "m7♭5", dim: "°", dim7: "°7", aug: "+", mmaj7: "m(maj7)", "7#9": "7♯9", "7b9": "7♭9", "7#11": "7♯11", "maj7#11": "maj7♯11" };
   const GENERIC = ["R", "♭2", "2", "♭3", "3", "4", "♭5", "5", "♭6", "6", "♭7", "7"];
 
   function parseFrets(str) {
@@ -53,7 +61,9 @@
   function parseChord(tok) {
     let [name, voicing] = tok.split("@");
     let bassName = null;
-    if (name.includes("/")) [name, bassName] = name.split("/");
+    // "/E" is a bass note only when a note name follows: the "/" in 6/9 is part of the quality
+    const sl = /\/([A-G][♭b♯#]?)$/.exec(name);
+    if (sl) { bassName = sl[1]; name = name.slice(0, sl.index); }
     const root = parseRoot(name);
     let q = name.slice(root.len);
     if (q in ALIAS) q = ALIAS[q];
@@ -85,12 +95,19 @@
       m7: [0, 2, 0, 0, 0, 0], m7b5: [0, X, 0, 0, -1, X], dim: [0, 1, 2, 0, X, X], dim7: [0, X, -1, 0, -1, X],
       aug: [0, X, 2, 1, 1, X], sus4: [0, 2, 2, 2, 0, 0], 6: [0, X, -1, 1, 0, X], m6: [0, X, -1, 0, 0, X],
       mmaj7: [0, 2, 1, 0, 0, 0], "7sus4": [0, 2, 0, 2, 0, 0],
+      // extended chords: 4 or 5 notes, the 5th usually left out
+      maj9: [0, X, 1, 1, X, 2], m9: [0, X, 0, 0, X, 2], 9: [0, X, 0, 1, X, 2], m11: [0, X, 0, 0, -2, X],
+      11: [0, X, 0, -1, -2, X], 13: [0, X, 0, 1, 2, X], m13: [0, X, 0, 0, 2, X], "6/9": [0, X, -1, 1, X, 2],
+      "7#9": [0, X, 0, 1, X, 3], "7b9": [0, X, 0, 1, X, 1], "7#11": [0, X, 0, 1, -1, X], "maj7#11": [0, X, 1, 1, -1, X],
     },
     1: {
       "": [X, 0, 2, 2, 2, 0], m: [X, 0, 2, 2, 1, 0], 7: [X, 0, 2, 0, 2, 0], maj7: [X, 0, 2, 1, 2, 0],
       m7: [X, 0, 2, 0, 1, 0], m7b5: [X, 0, 1, 0, 1, X], dim: [X, 0, 1, 2, 1, X], dim7: [X, 0, 1, -1, 1, X],
       aug: [X, 0, 3, 2, 2, X], sus4: [X, 0, 2, 2, 3, 0], sus2: [X, 0, 2, 2, 0, 0], 6: [X, 0, 2, 2, 2, 2],
       m6: [X, 0, 2, -1, 1, X], mmaj7: [X, 0, 2, 1, 1, 0], "7sus4": [X, 0, 2, 0, 3, 0],
+      maj9: [X, 0, -1, 1, 0, X], m9: [X, 0, -2, 0, 0, X], 9: [X, 0, -1, 0, 0, 0], m11: [X, 0, -2, 0, 0, -2],
+      11: [X, 0, 0, 0, 0, 0], 13: [X, 0, -1, 0, X, 2], m13: [X, 0, -2, 0, X, 2], "6/9": [X, 0, -1, -1, 0, 0],
+      "7#9": [X, 0, -1, 0, 1, X], "7b9": [X, 0, -1, 0, -1, X], "7#11": [X, 0, -1, 0, X, -1], "maj7#11": [X, 0, -1, 1, X, -1],
     },
   };
   // Shells: root + 3rd + 7th (or 6th), the guide tones.
@@ -100,6 +117,23 @@
   };
 
   const valid = (frets) => frets.every((f) => f === null || (f >= 0 && f <= FRETS)) && frets.some((f) => f !== null);
+
+  // Slash chords: the bass note must be the lowest one sounding. Put it on the low E string
+  // when it is near the shape (reach = how many frets away is still fine); drop shapes that
+  // cannot. Falls back to a wider reach, then to the plain shapes.
+  function withBass(chord, cands, reach) {
+    const out = [];
+    cands.forEach((c) => {
+      const frets = c.frets.slice();
+      let bf = mod(chord.bass.pc - OPEN[0], 12);
+      if (bf + 12 <= FRETS && Math.abs(bf + 12 - c.r) < Math.abs(bf - c.r)) bf += 12;
+      if (Math.abs(bf - c.r) <= reach) frets[0] = bf;
+      const low = frets.findIndex((f) => f !== null);
+      if (mod(OPEN[low] + frets[low], 12) !== chord.bass.pc || !valid(frets)) return;
+      out.push({ ...c, frets });
+    });
+    return out;
+  }
 
   function candidates(chord, mode = "full") {
     if (chord.explicit) return [{ frets: chord.explicit, rs: chord.explicit.findIndex((f) => f !== null) }];
@@ -111,15 +145,15 @@
       [r0, r0 + 12].forEach((r) => {
         const frets = tpl.map((o) => (o === null ? null : r + o));
         if (!valid(frets)) return;
-        if (chord.bass && rs === 1) {
-          // put a slash-chord bass on the low E string if it is close by
-          let bf = mod(chord.bass.pc - OPEN[0], 12);
-          if (bf + 12 <= FRETS && Math.abs(bf + 12 - r) < Math.abs(bf - r)) bf += 12;
-          if (Math.abs(bf - r) <= 3) frets[0] = bf;
-        }
         out.push({ frets, rs, r });
       });
     });
+    if (chord.bass && chord.bass.pc !== chord.root.pc) {
+      for (const reach of [3, 5]) {
+        const b = withBass(chord, out, reach);
+        if (b.length) return b;
+      }
+    }
     return out;
   }
 
@@ -140,7 +174,7 @@
   const midisOf = (frets) => frets.map((f, st) => (f === null ? null : OPEN[st] + f));
 
   const DEG_COLOR = (label) =>
-    label === "R" ? "#1f2933" : /3$/.test(label) ? "#2a9d6f" : /5$/.test(label) ? "#2f6fdf" : /7$/.test(label) ? "#a347c4" : "#e0702b";
+    label === "R" ? "#1f2933" : /^[♭♯]?3$/.test(label) ? "#2a9d6f" : /5$/.test(label) ? "#2f6fdf" : /7$/.test(label) ? "#a347c4" : "#e0702b";
 
   // Draw a chord voicing; if `prev` is given, show which notes stay and which move.
   function drawVoicing(fb, chord, v, prevChord, prev) {
@@ -432,7 +466,7 @@
     const quals = (opts.qualities || "maj7,7,m7,m7b5,dim7").split(",");
     let qi = 0, rs = 0, key = 0, mode = "full";
     const ctl = controls(root);
-    const QLABEL = { "": "major", m: "minor", maj7: "maj7", 7: "7", m7: "m7", m7b5: "m7♭5 (ø7)", dim7: "°7", dim: "°", aug: "+", sus4: "sus4", sus2: "sus2", 6: "6", m6: "m6", mmaj7: "m(maj7)", "7sus4": "7sus4" };
+    const QLABEL = { "": "major", m: "minor", maj7: "maj7", 7: "7", m7: "m7", m7b5: "m7♭5 (ø7)", dim7: "°7", dim: "°", aug: "+", sus4: "sus4", sus2: "sus2", 6: "6", m6: "m6", mmaj7: "m(maj7)", "7sus4": "7sus4", maj9: "maj9", m9: "m9", 9: "9", m11: "m11", 11: "11", 13: "13", m13: "m13", "6/9": "6/9", "7#9": "7♯9", "7b9": "7♭9", "7#11": "7♯11", "maj7#11": "maj7♯11" };
     toggleGroup(ctl, quals.map((q) => QLABEL[q] || q), (i) => { qi = i; update(true); });
     const ctl2 = controls(root);
     el("span", { class: "mf-readout", text: "Root on:" }, ctl2);

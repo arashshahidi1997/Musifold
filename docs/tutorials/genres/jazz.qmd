@@ -121,7 +121,7 @@ while the other guide tone holds.
 
 ---
 
-::: {.mf-widget data-widget="progression" data-voicing="shell" data-shells="toggle" data-presets="Major = Dm7 G7 Cmaj7 | ii7 V7 Imaj7 | C (7th of Dm7) falls to B (3rd of G7), then F (7th of G7) falls to E (3rd of Cmaj7).; Minor = Dm7b5 G7 Cm7 | iiø7 V7 i7 | The same guide-tone motion in minor.; Added notes = Dm7@x5756x G7@3x345x C6@x3223x | ii7 V13 I6/9 | G7 gains a 13th (E), and the tonic takes a 6th and a 9th (A and D) in place of its 7th. From V to I every upper voice steps down.; Three keys = Em7 A7 Dmaj7 Dm7 G7 Cmaj7 Cm7 F7 B♭maj7 | ii7 V7 Imaj7 ii7 V7 Imaj7 ii7 V7 Imaj7 | The opening of Tune Up: the same schema in D, then C, then B♭. Each tonic turns minor and becomes the next ii."}
+::: {.mf-widget data-widget="progression" data-voicing="shell" data-shells="toggle" data-presets="Major = Dm7 G7 Cmaj7 | ii7 V7 Imaj7 | C (7th of Dm7) falls to B (3rd of G7), then F (7th of G7) falls to E (3rd of Cmaj7).; Minor = Dm7b5 G7 Cm7 | iiø7 V7 i7 | The same guide-tone motion in minor.; Added notes = Dm7@x5756x G13@3x345x C6/9@x3223x | ii7 V13 I6/9 | G7 gains a 13th (E), and the tonic takes a 6th and a 9th (A and D) in place of its 7th. From V to I every upper voice steps down.; Three keys = Em7 A7 Dmaj7 Dm7 G7 Cmaj7 Cm7 F7 B♭maj7 | ii7 V7 Imaj7 ii7 V7 Imaj7 ii7 V7 Imaj7 | The opening of Tune Up: the same schema in D, then C, then B♭. Each tonic turns minor and becomes the next ii."}
 [Interactive figure: ii–V–I in shell voicings, then with added notes, then in three keys as in "Tune Up". It needs JavaScript.]{.mf-noscript}
 :::
 
@@ -165,7 +165,7 @@ note of the tune.
 
 ---
 
-::: {.mf-widget data-widget="progression" data-position="6" data-speed="1.0" data-presets="On E and on D = Em7@x77787 Dm7@x55565 | +4th +4th | E A D G B, then the same shape two frets lower: D G C F A. Both are minor 7th chords with the 4th added.; Open strings = Em7@00000x | open | The five lowest open strings: the same chord with no fingers."}
+::: {.mf-widget data-widget="progression" data-position="6" data-speed="1.0" data-presets="On E and on D = Em11@x77787 Dm11@x55565 | m11 m11 | E A D G B, then the same shape two frets lower: D G C F A. Both are minor 11th chords with the 9th left out: a minor 7th chord plus the 4th.; Open strings = Em11@00000x | open | The five lowest open strings: the same chord with no fingers."}
 [Interactive figure: the fourth-built chord on E and on D, and the same chord on the open strings. It needs JavaScript.]{.mf-noscript}
 :::
 
