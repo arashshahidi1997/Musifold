@@ -1,3 +1,5 @@
 * annex.backend=MD5E
 **/.git* annex.largefiles=nothing
 * annex.largefiles=((mimeencoding=binary)and(largerthan=0))
+# PWA icons are tiny and the Pages workflow does not fetch annex content: keep them in git.
+docs/assets/icons/*.png annex.largefiles=nothing

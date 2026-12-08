@@ -5,6 +5,9 @@ project:
     - "**/*.qmd"
   resources:
     - assets/**
+    - manifest.webmanifest
+    - sw.js
+  post-render: scripts/build-pwa.ts
 
 website:
   title: Musifold
@@ -50,3 +53,50 @@ format:
   html:
     theme: cosmo
     toc: true
+    include-in-header:
+      - text: |
+          <meta name="theme-color" content="#2f6fdf">
+          <script>
+          /* PWA: link the manifest and register the service worker. The site root is found from the
+             site_libs path, because it differs per page depth and revealjs pages have no quarto:offset. */
+          (function () {
+            function root() {
+              var e = document.querySelector('[src*="site_libs/"],[href*="site_libs/"]');
+              var u = e && (e.getAttribute("src") || e.getAttribute("href"));
+              return u ? u.slice(0, u.indexOf("site_libs/")) : "./";
+            }
+            document.addEventListener("DOMContentLoaded", function () {
+              var r = root();
+              var l = document.createElement("link");
+              l.rel = "manifest"; l.href = r + "manifest.webmanifest";
+              document.head.appendChild(l);
+              if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register(r + "sw.js", { scope: r }).catch(function () {});
+              }
+            });
+          })();
+          </script>
+  revealjs:
+    include-in-header:
+      - text: |
+          <meta name="theme-color" content="#2f6fdf">
+          <script>
+          /* PWA: link the manifest and register the service worker. The site root is found from the
+             site_libs path, because it differs per page depth and revealjs pages have no quarto:offset. */
+          (function () {
+            function root() {
+              var e = document.querySelector('[src*="site_libs/"],[href*="site_libs/"]');
+              var u = e && (e.getAttribute("src") || e.getAttribute("href"));
+              return u ? u.slice(0, u.indexOf("site_libs/")) : "./";
+            }
+            document.addEventListener("DOMContentLoaded", function () {
+              var r = root();
+              var l = document.createElement("link");
+              l.rel = "manifest"; l.href = r + "manifest.webmanifest";
+              document.head.appendChild(l);
+              if ("serviceWorker" in navigator) {
+                navigator.serviceWorker.register(r + "sw.js", { scope: r }).catch(function () {});
+              }
+            });
+          })();
+          </script>
