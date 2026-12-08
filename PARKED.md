@@ -23,6 +23,7 @@ Not on the published move map until they have a lesson (also noted in comments i
 ## Genres
 
 - 2026-11-19, user: a discussion + research approach for brainstorming music genres: baroque, classical, jazz, blues. Open questions for when it is picked up: the format (a discussion page per genre, a research session with quote-checked claims, or both), and how genres connect to the existing tutorials (Tonnetz, guitar moves).
+- 2026-12-08, genres unit: the design exists, [docs/tutorials/genres/README.md](docs/tutorials/genres/README.md) (per genre: its signature in Musifold's terms, what it reuses, what it would need, sourced listening examples; one page + deck per genre; order jazz, blues, classical, baroque; the "genre lens"; open questions for the user). The first page is drafted: [Jazz](docs/tutorials/genres/jazz.qmd) (`draft: true`, existing widgets only, not in the nav or `index.qmd`). Still parked: the blues, classical and baroque pages, a genres hub, the new widgets the design lists (12-bar form grid, scale boxes on the fretboard, phrase and cadence timeline, bass-line and sequence player, extended chords), genre paths on the move map, and publishing the jazz page.
 
 ## App
 

@@ -1,0 +1,243 @@
+---
+title: "Jazz"
+subtitle: "A genre lens: four voices, one schema, and substitution"
+draft: true
+format:
+  html:
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/scales.js"></script>
+          <script src="../../assets/widgets/tonnetz.js"></script>
+          <script src="../../assets/widgets/guitar.js"></script>
+          <script src="../../assets/widgets/guitar-chords.js"></script>
+          <script src="../../assets/widgets/move-graph.js"></script>
+  revealjs:
+    output-file: jazz-slides.html
+    slide-number: true
+    scrollable: true
+    smaller: true
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+      - text: |
+          <style>
+          /* Slides whose figure and controls would need a scroll at 1280x720: a shorter figure, tighter spacing. */
+          .reveal .compact .mf-widget svg { max-height: 215px; }
+          .reveal .compact .mf-widget { margin: 0.2rem 0; }
+          .reveal .compact ul, .reveal .compact p { margin: 0.3em 0; }
+          </style>
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/scales.js"></script>
+          <script src="../../assets/widgets/tonnetz.js"></script>
+          <script src="../../assets/widgets/guitar.js"></script>
+          <script src="../../assets/widgets/guitar-chords.js"></script>
+          <script src="../../assets/widgets/move-graph.js"></script>
+---
+
+# Overview
+
+A genre page adds no new theory. It takes the moves Musifold already teaches and
+asks **which of them a style leans on**. Jazz leans on very few, and it uses
+them all the time. That makes it a good place to hear the
+[move map](../guitar-harmony/map.qmd) at work.
+
+The account of jazz harmony here follows chapter 10 of Dmitri Tymoczko's
+*A Geometry of Music* (2011). Every figure plays sound. Standard tuning, high E
+at the top (tick *⚙ low E on top* on any fretboard to flip them all).
+
+## The signature {#signature}
+
+| Habit | In Musifold's terms | Where it is taught |
+|---|---|---|
+| Every chord has **four voices** | 7th chords, and the 3rd and 7th carry the chord | [Shells and guide tones](../guitar-harmony/fifth-motion.qmd#guide-tones) |
+| **One schema**, ii–V–I, nearly everywhere | Fifth motion: 7ths step down into 3rds | [ii–V–I](../guitar-harmony/fifth-motion.qmd#ii-v-i) |
+| Chords are **swapped**, not just played | Symmetry: a 7th chord is close to its tritone transposition | [Tritone substitution](../guitar-harmony/symmetry.qmd#tritone-substitution) |
+| A few **forms** repeat | The 12-bar blues, and loops of I–vi–ii–V | [The 12-bar blues](../guitar-harmony/fifth-motion.qmd#twelve-bar-blues) |
+| **Scales** follow the chords | Modes and tetrachord pairs | [Fundamentals, section 3](../fundamentals/fundamentals.qmd#two-fundamental-generative-sequences) |
+
+The first three habits are on the map's **Jazz** path. This page plays them in
+that order, then turns to the forms and the scales.
+
+# The lens
+
+## Jazz it up: one loop, four stages {#jazz-it-up}
+
+Take the plainest loop in the key, **I–vi–ii–V**, and apply the habits one at
+a time. It is the *turnaround*, and the A section of "I Got Rhythm" is built
+on it. Nothing in the last stage is new: each change is a move with a lesson.
+
+1. **Triads.** Three falling fifths after the first chord.
+2. **Sevenths.** A fourth voice on every chord.
+3. **Dominants.** vi and ii become A7 and D7 ([Secondary dominants](../guitar-harmony/fifth-motion.qmd#secondary-dominants)).
+4. **Tritone subs.** A7 and G7 are swapped for the chords six frets away.
+
+---
+
+::: {.mf-widget data-widget="progression" data-position="3" data-loop="" data-shells="toggle" data-presets="1 Triads = C Am Dm G | I vi ii V | Plain triads. After C, every root falls a fifth.; 2 Sevenths = Cmaj7 Am7 Dm7 G7 | Imaj7 vi7 ii7 V7 | From Am7 on, each chord's 7th steps down to the next chord's 3rd.; 3 Dominants = Cmaj7 A7 D7 G7 | Imaj7 VI7 II7 V7 | From A7 on, every chord is the dominant of the next.; 4 Tritone subs = Cmaj7 E♭7 D7 D♭7 | Imaj7 ♭III7 II7 ♭II7 | E♭7 replaces A7 and D♭7 replaces G7. The guide tones are the same, and the bass now walks down by half steps."}
+[Interactive figure: the loop I–vi–ii–V in four stages, from plain triads to tritone substitutes. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** switch to *Shell* and step through stages 2 to 4. The two upper notes
+barely change from stage to stage: the **bass** does most of the work.
+
+# The habits
+
+## Four voices on a three-voice map {#four-voices}
+
+The [Tonnetz](../fundamentals/fundamentals.qmd#the-tonnetz-triads-as-geometric-objects)
+shows triads. A jazz chord has a fourth note, and some 7th chords still fit:
+
+- **Dm7** (D F A C) is the triangles **Dm** and **F**, which share the edge F–A.
+- **Cmaj7** (C E G B) is **C** and **Em**, which share E–G.
+- **G7** (G B D F) is **G** plus B–D–F, a diminished triad. The lattice has no
+  triangle for it: the dominant 7th sticks out of the map.
+
+So ii7 and Imaj7 rest on the lattice and V7 does not. The Tonnetz explains why
+the outer chords of ii–V–I sound settled, and it runs out exactly at the chord
+that drives the progression.
+
+---
+
+::: {.mf-widget data-widget="tonnetz" data-mode="walk"}
+[Interactive figure: a Tonnetz walk with the voice movement of each step. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** click **Dm**, then **F**: the pair covers Dm7. Press *Clear*, then walk
+Dm → G → C, the triads of ii–V–I, and read the voice movement of each step.
+
+## One schema: ii–V–I {#one-schema}
+
+Classical music uses many similar progressions. Jazz uses **ii–V–I** almost to
+the exclusion of the others (Tymoczko, §10.1), and puts the roots in the bass.
+Because the listener knows what is coming, the player is free to decorate it.
+
+Under the decoration is a small skeleton. The roots fall by fifths, and the
+upper voices step **down**: the 7th of each chord falls to the 3rd of the next
+while the other guide tone holds.
+
+---
+
+::: {.mf-widget data-widget="progression" data-voicing="shell" data-shells="toggle" data-presets="Major = Dm7 G7 Cmaj7 | ii7 V7 Imaj7 | C (7th of Dm7) falls to B (3rd of G7), then F (7th of G7) falls to E (3rd of Cmaj7).; Minor = Dm7b5 G7 Cm7 | iiø7 V7 i7 | The same guide-tone motion in minor.; Added notes = Dm7@x5756x G7@3x345x C6@x3223x | ii7 V13 I6/9 | G7 gains a 13th (E), and the tonic takes a 6th and a 9th (A and D) in place of its 7th. From V to I every upper voice steps down.; Three keys = Em7 A7 Dmaj7 Dm7 G7 Cmaj7 Cm7 F7 B♭maj7 | ii7 V7 Imaj7 ii7 V7 Imaj7 ii7 V7 Imaj7 | The opening of Tune Up: the same schema in D, then C, then B♭. Each tonic turns minor and becomes the next ii."}
+[Interactive figure: ii–V–I in shell voicings, then with added notes, then in three keys as in "Tune Up". It needs JavaScript.]{.mf-noscript}
+:::
+
+::: {.mf-widget data-widget="songs" data-moves="guide"}
+[Songs: Autumn Leaves. They play in the interactive version, which needs JavaScript.]{.mf-noscript}
+:::
+
+## Substitution: the same guide tones, another root {#substitution}
+
+G7 and D♭7 hold the same tritone, B and F. So one can stand in for the other,
+and the bass slides down a half step instead of falling a fifth. Tymoczko's
+point (§10.3) is that this is no jazz invention. It is latent in ordinary
+tonal voice leading, and the classical augmented sixth is an early case.
+
+Jazz players apply it mostly to **dominant** chords and almost never to the
+tonic. The [backdoor](../guitar-harmony/fifth-motion.qmd#backdoor) is the
+other common side entrance.
+
+---
+
+::: {.mf-widget data-widget="progression" data-voicing="shell" data-shells="toggle" data-presets="Front door = Dm7 G7 Cmaj7 | ii7 V7 Imaj7 | The root falls a fifth, twice.; Tritone sub = Dm7 D♭7 Cmaj7 | ii7 ♭II7 Imaj7 | The guide tones are the same as in G7, only the root changes.; Backdoor = Fm7 B♭7 Cmaj7 | iv7 ♭VII7 Imaj7 | A ii–V that points at B♭, then the root steps up a whole step to C."}
+[Interactive figure: three ways into the tonic: the ii–V–I, the tritone substitute and the backdoor. It needs JavaScript.]{.mf-noscript}
+:::
+
+::: {.mf-widget data-widget="songs" data-moves="tritone"}
+[Songs: April in Paris, The Girl from Ipanema. Also Schubert, String Quintet (final cadence). They play in the interactive version, which needs JavaScript.]{.mf-noscript}
+:::
+
+# Forms and scales
+
+## Fourths: the "So What" chord {#so-what}
+
+A triad stacks thirds. From the late 1950s jazz players also stack **fourths**.
+The best known case is the chord Bill Evans plays on Miles Davis's "So What":
+three perfect fourths with a major third on top (Tymoczko, §10.2).
+
+That is the interval pattern of the guitar's five lowest strings, E A D G B.
+On the neck it is one finger shape. Move it down two frets, a
+[parallel slide](../guitar-harmony/parallel.qmd), and it sits on D, the home
+note of the tune.
+
+---
+
+::: {.mf-widget data-widget="progression" data-position="6" data-speed="1.0" data-presets="On E and on D = Em7@x77787 Dm7@x55565 | +4th +4th | E A D G B, then the same shape two frets lower: D G C F A. Both are minor 7th chords with the 4th added.; Open strings = Em7@00000x | open | The five lowest open strings: the same chord with no fingers."}
+[Interactive figure: the fourth-built chord on E and on D, and the same chord on the open strings. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** play *On E and on D*, then *Open strings*. The dots labelled 4 and ♭7
+are the notes a plain minor triad lacks.
+
+## A mode instead of a key {#dorian}
+
+"So What" stays on one scale for a long time, so the scale carries the
+interest. Its 32 bars are 16 in **D Dorian**, 8 in E♭ Dorian and 8 in D Dorian
+again. D Dorian is the white keys from D to D: a minor scale with a raised 6th.
+
+---
+
+::: {.mf-widget data-widget="mode-window"}
+[Interactive figure: a window sliding along the white keys to show each mode. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** pick *Dorian* and play it. Then pick *Aeolian*: the only note that
+differs is the 6th. On the guitar, Dorian's signature chords are in
+[Modal swaps](../guitar-harmony/parallel.qmd#modal-swaps).
+
+## Forms that repeat {#forms}
+
+Jazz tunes repeat one chord progression many times, and many tunes share a
+progression. Two forms cover a large part of the repertoire (Tymoczko, §10.1):
+
+- **The blues.** "Au Privave" and "Blue Monk" use variants of the
+  [12-bar blues](../guitar-harmony/fifth-motion.qmd#twelve-bar-blues). The
+  bebop variant puts a ii–V in bars 9 and 10.
+- **Rhythm changes.** "Oleo", "Anthropology" and "Rhythm-a-ning" all use the
+  chords of Gershwin's "I Got Rhythm".
+
+The third common device is the **chain of dominants**, each one the V of the next.
+
+---
+
+::: {.mf-widget data-widget="progression" data-position="5" data-presets="Dominant chain = E7 A7 D7 G7 C | V7/vi V7/ii V7/V V7 I | Every chord is the dominant of the next.; Sevenths = Em7 Am7 Dm7 G7 Cmaj7 | iii7 vi7 ii7 V7 Imaj7 | The same roots inside the key."}
+[Interactive figure: a chain of dominants and the same roots as diatonic sevenths. It needs JavaScript.]{.mf-noscript}
+:::
+
+::: {.mf-widget data-widget="songs" data-moves="chain"}
+[Songs: Sweet Georgia Brown. They play in the interactive version, which needs JavaScript.]{.mf-noscript}
+:::
+
+## What this page leaves out {#not-yet}
+
+The fretboard figures here stop at 7th chords, and so does this page. Still to
+come for jazz:
+
+- **9ths, 11ths and 13ths**, and the rootless voicings built from them.
+- **Altered dominants** and the scales that go with them. One of those scales,
+  *Lydian dominant*, is already in the tetrachord table of
+  [Fundamentals 3.2](../fundamentals/fundamentals.qmd#two-fundamental-generative-sequences):
+  a Lydian tetrachord below a Dorian one.
+- **Chord-scale choice** across a ii–V–I.
+- **Keys a major third apart**, as in Coltrane's "Giant Steps" (B, G and E♭):
+  the key-level cousin of the [mediant moves](../guitar-harmony/symmetry.qmd#mediant-moves).
+
+Next: follow the **Jazz** path on the [move map](../guitar-harmony/map.qmd), or
+drill ii–V–I in shells with roots on both strings
+([Shells and guide tones](../guitar-harmony/fifth-motion.qmd#guide-tones)).
+
+## Sources {#sources}
+
+- Dmitri Tymoczko, *A Geometry of Music* (Oxford University Press, 2011), ch. 10:
+  the ii–V–I schema, fourth voicings and the "So What" chord, tritone
+  substitution, and the tunes named under [Forms that repeat](#forms).
+- The form of "So What", the opening of "Tune Up", the I–vi–ii–V of rhythm
+  changes, the tritone-substituted turnaround, the bebop blues and the keys of
+  "Giant Steps": the Wikipedia articles on each, which cite Khan, Hellmer and
+  Lawn, Spitzer, Boyd and Whaley.
+- Song progressions in the *Heard in* boxes come from the
+  [move map](../guitar-harmony/map.qmd).
+
