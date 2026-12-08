@@ -1,7 +1,9 @@
 # Genres: design
 
 Status: design, 2026-12-08 (genres unit). Not rendered by Quarto (the site renders only `.qmd`).
-The first page is drafted: [`jazz.qmd`](jazz.qmd) (`draft: true`). Blues, classical and baroque are parked (`PARKED.md`).
+Two pages are drafted: [`jazz.qmd`](jazz.qmd) and [`blues.qmd`](blues.qmd) (both `draft: true`). Classical and baroque are parked (`PARKED.md`).
+
+**Source rule (user, 2026-12-08):** a claim goes on a page only if its cited source was actually read. A Wikipedia sentence counts as read only when the book it cites was opened; open textbooks (Hutchinson, Open Music Theory) and Tymoczko count when read as text. Confidence below follows that rule; rows marked *medium (rule)* were *high* before it.
 
 ## 1. The idea: a genre is a lens, not a new topic
 
@@ -96,11 +98,11 @@ Not to use: K. 545 as the model of sonata form (its recapitulation starts in the
 
 | Piece | What to hear | Source | Confidence |
 |---|---|---|---|
-| Kosma, "Autumn Leaves" | a circle of fifths made of ii–V units, in G minor | on the site; Wikipedia (cites Kostka, Payne & Almén) | high |
-| Miles Davis, "So What" | 16 bars D Dorian, 8 E♭ Dorian, 8 D Dorian; the fourth-built chord | Wikipedia "So What" (cites Khan), "So What chord" (cites Rawlins & Bahha); Tymoczko §10.2 | high |
-| "Tune Up" | ii–V–I in D, then C, then B♭ | Wikipedia "Tune Up" (cites Hellmer & Lawn) | high (authorship disputed: name no composer) |
-| Gershwin, "I Got Rhythm"; Rollins, "Oleo" | A section on I–vi–ii–V; contrafacts | Wikipedia "Rhythm changes" (cites Ellis 1996, Spitzer 2001); Tymoczko §10.1 | high |
-| Coltrane, "Giant Steps" | keys B, G and E♭, a major third apart | Wikipedia "Giant Steps" (cites Whaley 2004) | high (keys only; no chord chart is sourced) |
+| Kosma, "Autumn Leaves" | a circle of fifths made of ii–V units, in G minor | on the site; Wikipedia (cites Kostka, Payne & Almén, unread) | high that it is a ii–V–I tune (Hutchinson §31.8); the circle-of-ii–V-units claim is medium (rule) |
+| Miles Davis, "So What" | 16 bars D Dorian, 8 E♭ Dorian, 8 D Dorian; the fourth-built chord | Tymoczko §10.2 (read) for the chord; form from Wikipedia (cites Khan, unread) | high for the chord; form medium (rule) |
+| "Tune Up" | ii–V–I in D, then C, then B♭ | Wikipedia "Tune Up" (cites Hellmer & Lawn, unread) | medium (rule); Hutchinson §31.8 names it as a ii–V–I tune. Name no composer |
+| Gershwin, "I Got Rhythm"; Rollins, "Oleo" | A section on I–vi–ii–V; contrafacts | Tymoczko §10.1 (read): Oleo, Anthropology, Rhythm-a-ning use the changes; I–vi–ii–V from Wikipedia (Ellis, Spitzer, unread) | high for the contrafacts; the A-section chords medium (rule) |
+| Coltrane, "Giant Steps" | keys B, G and E♭, a major third apart | Wikipedia "Giant Steps" (cites Whaley 2004, unread) | medium (rule); no chord chart is sourced |
 
 Also on the site with playback: April in Paris, The Girl from Ipanema (medium), My Funny Valentine, Sweet Georgia Brown.
 
@@ -108,11 +110,13 @@ Also on the site with playback: April in Paris, The Girl from Ipanema (medium), 
 
 **Signature in Musifold's terms**
 
-- Chord: **dominant 7ths on I, IV and V**. The tonic's 7th does not resolve, so the 7th is colour, not tension. This is harmonic consistency (one chord type) winning over function.
+- Chord: I, IV and V (Open Music Theory, Hutchinson §12.4). Musifold's 12-bar lesson plays all three as **dominant 7th chords**; no source read says so, and none says the tonic's 7th does not resolve, so the blues page states neither as a fact of the genre.
 - Motion: mostly **Parallel slides**: one 7th shape moved to three places. The V–IV–I in bars 9 to 11 runs against Fifth motion.
-- Line: the melody has its own scale. Blue notes (♭3, ♭5, ♭7) sound over major-type chords, a deliberate clash between melody and harmony (Tymoczko §10.6).
+- Line: the melody has its own scale. Blue notes (♭3 and ♭5 in Hutchinson §31.9.1; the ♭7 is a chord tone of a dominant 7th) sound over major-type chords, a deliberate clash between melody and harmony (Tymoczko §10.6).
 - Scale: the blues scale 1 ♭3 4 ♭5 5 ♭7. A possible link to Fundamentals 1 (blue notes and the harmonic series), but no source was checked: an idea, not a claim.
 - Form: **twelve bars**. Variants: quick change (IV in bar 2), minor blues, eight-bar blues, bebop blues (ii–V in bars 9 and 10).
+
+**Done on the draft [`blues.qmd`](blues.qmd)**: the `form-grid` widget (`genres.js`, one preset: the standard 12-bar, in four keys, triads or sevenths) and a small `blues-scale` widget (the six notes in a key, chord tones and blue notes marked, playable over the I7 chord). Still needed: scale boxes on the fretboard, bends, a shuffle, and the variant presets once a source is read.
 
 **Reuses**: the 12-bar blues lesson and its looping `progression`; the Dominant chain (I → I7 → IV); Key map (the I–IV–V "L"); `songs` for `blues`; the `challenge` shell for a later "which bar are we in?" round.
 
@@ -122,12 +126,17 @@ Also on the site with playback: April in Paris, The Girl from Ipanema (medium), 
 
 | Piece | What to hear | Source | Confidence |
 |---|---|---|---|
-| Chuck Berry, "Johnny B. Goode" | the model 12-bar blues | Hutchinson §12.4 (on the site with playback) | high |
-| Elvis Presley, "Hound Dog" | a straight 12-bar blues | Open Music Theory, "The blues progression"; Hutchinson §12.4 | high |
-| B.B. King, "The Thrill Is Gone" | a slow 12-bar blues in B minor | Wikipedia (cites Hal Leonard 1995) | high for form and key; no chord chart is sourced |
-| Bobby Bland, "Stormy Monday" | ninth chords and the walk I7–ii7–iii7–♭iii7–ii7–V9 in bars 7 to 10 | Wikipedia "Call It Stormy Monday" (cites Rubin 1998) | high (Bland's version, not T-Bone Walker's) |
-| "Key to the Highway" (Broonzy / Gillum) | an eight-bar blues | Wikipedia (cites Hal Leonard 1995) | high for the form |
-| Charlie Parker, "Billie's Bounce", "Now's the Time" | bebop blues: ii–V in bars 9 and 10 | Wikipedia "Twelve-bar blues" (cites Spitzer 2001) | high for the pattern |
+| Chuck Berry, "Johnny B. Goode" | the whole form: I I I I / IV IV I I / V IV I I (Table 12.4.1) | Hutchinson §12.4 (read) | high (form only; on the site with playback) |
+| Elvis Presley, "Hound Dog" | Presley's version is a straight 12-bar blues | Open Music Theory (read); Hutchinson §12.4 | high. Big Mama Thornton's recording has some 13-bar choruses (Wikipedia only: medium) |
+| Elvis Presley, "Don't Be Cruel" | 12 bars; last phrase II–V–I instead of V–IV–I | Open Music Theory (read) | high |
+| Beach Boys, "Surfin' USA" | 16-bar strophe; the first two phrases begin on V (V / I) | Open Music Theory (read) | high |
+| Au Privave, Blue Monk, Collard Greens and Black-Eyed Peas | variants on the standard blues; no chords | Tymoczko §10.1 (read) | high (that they are blues variants) |
+| Blues scale and blue notes | 1 ♭3 4 ♭5 5 ♭7; ♭3 and ♭5 are not chord tones; Cream, "Sunshine of Your Love" | Hutchinson §31.9.1; Tymoczko §10.6 (both read) | high |
+| B.B. King, "The Thrill Is Gone" | slow 12-bar in B minor; no chart | Wikipedia (cites Hal Leonard 1995, unread) | medium (rule) |
+| Bobby Bland, "Stormy Monday" | ninth chords; I7–ii7–iii7–♭iii7–ii7–V9 in bars 7 to 10 (Bland's version, not T-Bone Walker's) | Wikipedia (cites Rubin 1998, unread) | medium (rule) |
+| "Key to the Highway" | an eight-bar blues in the Gillum/Broonzy recording; Segar's original is a mid-tempo 12-bar | Wikipedia (cites Hal Leonard 1995, unread) | medium (rule) |
+| Parker, "Billie's Bounce", "Now's the Time" | bebop blues: ii–V in bars 9 and 10 | Wikipedia "Twelve-bar blues" (cites Spitzer 2001, unread) | medium (rule) |
+| Quick change, minor blues, eight-bar blues, Coltrane "Mr. P.C." | IV in bar 2; minor-key chart; eight bars | Wikipedia (McCumber 2006, Spitzer 2001, unread) | medium: not on the page. A book PDF (Spitzer pp. 62–63, McCumber p. 25, Rubin pp. 12–14) would lift them |
 
 Not to use: Robert Johnson's "Cross Road Blues" as a 12-bar example (its verses run fourteen to fifteen bars, per Headlam 1997 via Wikipedia); "Sweet Home Chicago" (no source found).
 

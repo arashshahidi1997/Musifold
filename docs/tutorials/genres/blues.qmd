@@ -1,0 +1,184 @@
+---
+title: "Blues"
+subtitle: "A genre lens: one twelve-bar form, and notes that clash on purpose"
+draft: true
+format:
+  html:
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/guitar.js"></script>
+          <script src="../../assets/widgets/guitar-chords.js"></script>
+          <script src="../../assets/widgets/move-graph.js"></script>
+          <script src="../../assets/widgets/genres.js"></script>
+  revealjs:
+    output-file: blues-slides.html
+    slide-number: true
+    scrollable: true
+    smaller: true
+    include-in-header:
+      - text: <link rel="stylesheet" href="../../assets/musifold.css">
+    include-after-body:
+      - text: |
+          <script src="../../assets/musifold.js"></script>
+          <script src="../../assets/widgets/guitar.js"></script>
+          <script src="../../assets/widgets/guitar-chords.js"></script>
+          <script src="../../assets/widgets/move-graph.js"></script>
+          <script src="../../assets/widgets/genres.js"></script>
+---
+
+# Overview
+
+A genre page adds no new theory. It takes the moves Musifold already teaches and
+asks **which of them a style leans on**. For the blues the first answer is not a
+move but a **form**: twelve bars that a whole repertoire repeats. This page
+hears the form, then the notes that are set against it.
+
+The form and its examples follow the *Open Music Theory* page on the blues
+progression and §12.4 of Hutchinson's *Music Theory for the 21st-Century
+Classroom*. The blue notes follow Hutchinson §31.9 and Tymoczko's *A Geometry of
+Music*, ch. 10. Every figure plays sound.
+
+## The signature {#signature}
+
+| Habit | In Musifold's terms | Where it is taught |
+|---|---|---|
+| A **form** of twelve bars, three phrases of four | Loops of I, IV and V | [The 12-bar blues](../guitar-harmony/fifth-motion.qmd#twelve-bar-blues) |
+| **Few chords**: I, IV and V | The key map's I–IV–V "L" | [Key map](../guitar-harmony/space.qmd#key-map) |
+| The same chord type on all three | One shape slid to three places | [Parallel moves](../guitar-harmony/parallel.qmd) |
+| **Blue notes** against the chords | A scale that is not the chords' scale | [Fundamentals, section 3](../fundamentals/fundamentals.qmd#two-fundamental-generative-sequences) |
+| Borrowed by jazz | The blues is one of jazz's standard forms | [Jazz](jazz.qmd#forms) |
+
+The page plays the form first, then the scale, then follows the blues into jazz.
+
+# The form
+
+## Twelve bars, three phrases {#twelve-bars}
+
+A 12-bar blues is three four-bar phrases (*Open Music Theory*):
+
+1. **Phrase 1:** all tonic (I).
+2. **Phrase 2:** two bars of subdominant (IV), then two of tonic (I).
+3. **Phrase 3:** one bar of dominant (V), one of IV, then two of I. This phrase
+   may end with a *turnaround* that leads back to the top.
+
+Chuck Berry's "Johnny B. Goode" lays it out bar by bar in Hutchinson's
+Table 12.4.1, and "Hound Dog" in Presley's version is a straight 12-bar blues.
+
+---
+
+::: {.mf-widget data-widget="form-grid" data-key="A" data-presets="Standard 12-bar = I I I I IV IV I I V IV I I | The form of Hutchinson's Table 12.4.1 and of Open Music Theory's example. The three rows are the three phrases. The sources give I, IV and V; the Triads and Sevenths buttons only change how Musifold voices them."}
+[Interactive figure: the 12-bar blues as twelve bar boxes that follow the chords. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** play it once with *Triads*, then with *Sevenths*. The bar boxes are
+coloured by chord: I, IV and V. Click any box to hear that bar.
+
+## Heard in {#heard-in}
+
+::: {.mf-widget data-widget="songs" data-moves="blues"}
+[Songs: Johnny B. Goode. Also Hound Dog and Rock Around the Clock. They play in the interactive version, which needs JavaScript.]{.mf-noscript}
+:::
+
+Two more songs from *Open Music Theory* show how a songwriter bends the form.
+Neither is a plain 12-bar loop, so neither is a preset above:
+
+- Presley's "Don't Be Cruel" is a 12-bar blues whose last phrase is a II–V–I
+  instead of V–IV–I.
+- The Beach Boys' "Surfin' USA" has a **16-bar** strophe. Its first two phrases
+  each begin with two bars of V before two bars of I.
+
+The same source says songwriters often alter the standard pattern or stretch
+and shrink phrases by a bar or two. Twelve bars is the form to hear first, not
+a rule.
+
+# The habits
+
+## Few chords, one type {#few-chords}
+
+Three chords carry the form. The 12-bar lesson in Musifold plays all three as
+**dominant 7th chords**. Then I, IV and V are the same chord type, and one
+guitar shape slides between them. That is a
+[parallel move](../guitar-harmony/parallel.qmd): the chords change by sliding,
+not by each leading into the next as in [Fifth motion](../guitar-harmony/fifth-motion.qmd).
+
+*A note on sources:* the books above name only I, IV and V. Playing them as
+dominant 7ths is the choice of Musifold's lesson, not a claim from them.
+
+---
+
+::: {.mf-widget data-widget="form-grid" data-key="E" data-presets="Standard 12-bar, in E = I I I I IV IV I I V IV I I | Choose Sevenths: the same shape appears on A7, B7 and E7."}
+[Interactive figure: the 12-bar blues in E, to compare with the form above in another key. It needs JavaScript.]{.mf-noscript}
+:::
+
+## Blue notes {#blue-notes}
+
+The blues also has a scale of its own: the minor pentatonic with one note added,
+**1 ♭3 4 ♭5 5 ♭7**. In Hutchinson's account (§31.9) the ♭3 and the ♭5 are the
+**blue notes**, because they are not chord tones of a major triad or a dominant
+7th chord. Cream's "Sunshine of Your Love" is his example, and he adds that
+some players use the scale over every chord.
+
+Tymoczko (ch. 10) hears the blue notes as a deliberate clash: a melody that uses
+the ♭3 and ♭5 sits on top of a dominant 7th, so two scales sound at once.
+
+---
+
+::: {.mf-widget data-widget="blues-scale" data-key="A"}
+[Interactive figure: the blues scale in four keys, with the chord tones and the blue notes marked, played alone and over the I7 chord. It needs JavaScript.]{.mf-noscript}
+:::
+
+**Try:** play *Scale over the chord*. The green notes sit in the chord and the
+red ones grind against it.
+
+# Into jazz
+
+## The blues in jazz {#jazz-blues}
+
+Jazz keeps the form. Tymoczko (§10.1) lists "Au Privave", "Blue Monk" and
+"Collard Greens and Black-Eyed Peas" among the tunes that use **variants of the
+standard blues**, and notes that the blues and the "rhythm changes" together
+account for a substantial fraction of the jazz repertoire.
+
+Hutchinson (§31.8.3) gives a "common jazz version" of the progression, with
+tritone substitutions in the chords, and points out that its voice leading is
+smooth in every part except the bass. That is the
+[tritone substitution](../guitar-harmony/symmetry.qmd#tritone-substitution) at
+work, on the form you have just heard. Its chords are not on this page.
+
+Next: the [jazz page](jazz.qmd#forms), or the **Rock & pop** path on the
+[move map](../guitar-harmony/map.qmd).
+
+## What this page leaves out {#not-yet}
+
+Left out because no source we have read states them yet:
+
+- **Variants of the form**: the quick change (IV in bar 2), the minor blues, the
+  eight-bar blues and the bebop blues (a ii–V in bars 9 and 10). They are widely
+  described, but the books behind those descriptions are not opened, so they are
+  not presets.
+- **Chord charts of recorded songs** (for example "The Thrill Is Gone",
+  "Stormy Monday" and "Key to the Highway").
+- **The jazz blues itself**: Hutchinson's chords are in score images, not text.
+
+Left out because the page is harmony first:
+
+- **Rhythm**: shuffle and swing feel. The synth plays no rhythm.
+- **Bends and slides** between the ♭3 and the 3.
+- **The scale on the fretboard**: minor pentatonic and blues scale shapes over
+  the current chord.
+
+## Sources {#sources}
+
+- *Open Music Theory*, "The blues progression"
+  (<https://openmusictheory.github.io/popRockHarmony-blues.html>): the three
+  phrases, "Hound Dog", "Don't Be Cruel", "Surfin' USA".
+- Robert Hutchinson, *Music Theory for the 21st-Century Classroom*
+  (<https://musictheory.pugetsound.edu/mt21c/>): §12.4 (the 12-bar blues and
+  Table 12.4.1), §31.8.3 (the jazz blues), §31.9.1 (the blues scale).
+- Dmitri Tymoczko, *A Geometry of Music* (Oxford University Press, 2011), ch. 10:
+  the jazz tunes on the blues, and the blue notes against a dominant 7th.
+- Song progressions in the *Heard in* box come from the
+  [move map](../guitar-harmony/map.qmd).

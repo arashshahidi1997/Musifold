@@ -213,10 +213,11 @@ The third common device is the **chain of dominants**, each one the V of the nex
 
 ## What this page leaves out {#not-yet}
 
-The fretboard figures here stop at 7th chords, and so does this page. Still to
-come for jazz:
+The fretboard figures now draw 9th, 11th and 13th chords too, and the
+engine spells slash chords, but this page uses only a few of them (the added
+notes in the ii–V–I and the fourth-built chord). Still to come for jazz:
 
-- **9ths, 11ths and 13ths**, and the rootless voicings built from them.
+- **A fuller set of extensions**, and the rootless voicings built from them.
 - **Altered dominants** and the scales that go with them. One of those scales,
   *Lydian dominant*, is already in the tetrachord table of
   [Fundamentals 3.2](../fundamentals/fundamentals.qmd#two-fundamental-generative-sequences):
