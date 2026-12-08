@@ -3,7 +3,7 @@ title: "research · songs + similar projects"
 date: 2026-12-08
 timestamp: 20261208-010000
 series: "research"
-status: open
+status: consumed
 git_commit: "b6c075c"
 refs: []
 ---
