@@ -98,11 +98,11 @@ Not to use: K. 545 as the model of sonata form (its recapitulation starts in the
 
 | Piece | What to hear | Source | Confidence |
 |---|---|---|---|
-| Kosma, "Autumn Leaves" | a circle of fifths made of ii–V units, in G minor | on the site; Wikipedia (cites Kostka, Payne & Almén, unread) | high that it is a ii–V–I tune (Hutchinson §31.8); the circle-of-ii–V-units claim is medium (rule) |
-| Miles Davis, "So What" | 16 bars D Dorian, 8 E♭ Dorian, 8 D Dorian; the fourth-built chord | Tymoczko §10.2 (read) for the chord; form from Wikipedia (cites Khan, unread) | high for the chord; form medium (rule) |
-| "Tune Up" | ii–V–I in D, then C, then B♭ | Wikipedia "Tune Up" (cites Hellmer & Lawn, unread) | medium (rule); Hutchinson §31.8 names it as a ii–V–I tune. Name no composer |
-| Gershwin, "I Got Rhythm"; Rollins, "Oleo" | A section on I–vi–ii–V; contrafacts | Tymoczko §10.1 (read): Oleo, Anthropology, Rhythm-a-ning use the changes; I–vi–ii–V from Wikipedia (Ellis, Spitzer, unread) | high for the contrafacts; the A-section chords medium (rule) |
-| Coltrane, "Giant Steps" | keys B, G and E♭, a major third apart | Wikipedia "Giant Steps" (cites Whaley 2004, unread) | medium (rule); no chord chart is sourced |
+| Kosma, "Autumn Leaves" | a circle of fifths made of ii–V units, in G minor | on the site; Wikipedia (cites Kostka, Payne & Almén, unread) | high that it is a ii–V–I tune (Hutchinson §31.8); the circle-of-ii–V-units claim is medium (rule), not on jazz.qmd |
+| Miles Davis, "So What" | 16 bars D Dorian, 8 E♭ Dorian, 8 D Dorian; the fourth-built chord | Tymoczko §10.2 (read) for the chord; form from Wikipedia (cites Khan, unread) | high for the chord; form medium (rule); form and D/E♭ Dorian **removed from jazz.qmd** 2026-12-08 |
+| "Tune Up" | ii–V–I in D, then C, then B♭ | Wikipedia "Tune Up" (cites Hellmer & Lawn, unread) | medium (rule); Hutchinson §31.8 names it as a ii–V–I tune. Name no composer. Key sequence **removed from jazz.qmd** (the page says only "three keys") |
+| Gershwin, "I Got Rhythm"; Rollins, "Oleo" | A section on I–vi–ii–V; contrafacts | Tymoczko §10.1 (read): Oleo, Anthropology, Rhythm-a-ning use the changes; I–vi–ii–V from Wikipedia (Ellis, Spitzer, unread) | high for the contrafacts; the A-section chords medium (rule); **removed from jazz.qmd** (the turnaround is cited to Hutchinson §31.8 instead) |
+| Coltrane, "Giant Steps" | keys B, G and E♭, a major third apart | Wikipedia "Giant Steps" (cites Whaley 2004, unread) | medium (rule); no chord chart is sourced; **removed from jazz.qmd** (leaves-out names only keys a major third apart) |
 
 Also on the site with playback: April in Paris, The Girl from Ipanema (medium), My Funny Valentine, Sweet Georgia Brown.
 
@@ -127,15 +127,15 @@ Also on the site with playback: April in Paris, The Girl from Ipanema (medium), 
 | Piece | What to hear | Source | Confidence |
 |---|---|---|---|
 | Chuck Berry, "Johnny B. Goode" | the whole form: I I I I / IV IV I I / V IV I I (Table 12.4.1) | Hutchinson §12.4 (read) | high (form only; on the site with playback) |
-| Elvis Presley, "Hound Dog" | Presley's version is a straight 12-bar blues | Open Music Theory (read); Hutchinson §12.4 | high. Big Mama Thornton's recording has some 13-bar choruses (Wikipedia only: medium) |
-| Elvis Presley, "Don't Be Cruel" | 12 bars; last phrase II–V–I instead of V–IV–I | Open Music Theory (read) | high |
+| Elvis Presley, "Hound Dog" | Presley's version is a straight 12-bar blues | Open Music Theory (read); Hutchinson §12.4 | high; on the site as a plain I–IV–V entry in `SONGS` (shown in A; no sevenths or key in the source). Big Mama Thornton's recording has some 13-bar choruses (Wikipedia only: medium) |
+| Elvis Presley, "Don't Be Cruel" | 12 bars; last phrase II–V–I instead of V–IV–I | Open Music Theory (read) | high; text mention only: bars 9–12 are not stated, so no chord entry in `SONGS` |
 | Beach Boys, "Surfin' USA" | 16-bar strophe; the first two phrases begin on V (V / I) | Open Music Theory (read) | high |
 | Au Privave, Blue Monk, Collard Greens and Black-Eyed Peas | variants on the standard blues; no chords | Tymoczko §10.1 (read) | high (that they are blues variants) |
 | Blues scale and blue notes | 1 ♭3 4 ♭5 5 ♭7; ♭3 and ♭5 are not chord tones; Cream, "Sunshine of Your Love" | Hutchinson §31.9.1; Tymoczko §10.6 (both read) | high |
 | B.B. King, "The Thrill Is Gone" | slow 12-bar in B minor; no chart | Wikipedia (cites Hal Leonard 1995, unread) | medium (rule) |
 | Bobby Bland, "Stormy Monday" | ninth chords; I7–ii7–iii7–♭iii7–ii7–V9 in bars 7 to 10 (Bland's version, not T-Bone Walker's) | Wikipedia (cites Rubin 1998, unread) | medium (rule) |
 | "Key to the Highway" | an eight-bar blues in the Gillum/Broonzy recording; Segar's original is a mid-tempo 12-bar | Wikipedia (cites Hal Leonard 1995, unread) | medium (rule) |
-| Parker, "Billie's Bounce", "Now's the Time" | bebop blues: ii–V in bars 9 and 10 | Wikipedia "Twelve-bar blues" (cites Spitzer 2001, unread) | medium (rule) |
+| Parker, "Billie's Bounce", "Now's the Time" | bebop blues: ii–V in bars 9 and 10 | Wikipedia "Twelve-bar blues" (cites Spitzer 2001, unread) | medium (rule); not on jazz.qmd |
 | Quick change, minor blues, eight-bar blues, Coltrane "Mr. P.C." | IV in bar 2; minor-key chart; eight bars | Wikipedia (McCumber 2006, Spitzer 2001, unread) | medium: not on the page. A book PDF (Spitzer pp. 62–63, McCumber p. 25, Rubin pp. 12–14) would lift them |
 
 Not to use: Robert Johnson's "Cross Road Blues" as a 12-bar example (its verses run fourteen to fifteen bars, per Headlam 1997 via Wikipedia); "Sweet Home Chicago" (no source found).
@@ -193,6 +193,6 @@ A third, cheaper form: **a path on the move map per genre**. "Jazz" and "Classic
 - Dmitri Tymoczko, *A Geometry of Music* (Oxford University Press, 2011), ch. 1, 3 and 10. Private text in `papers/`; paraphrased here, never quoted at length.
 - Robert Hutchinson, *Music Theory for the 21st-Century Classroom*, https://musictheory.pugetsound.edu/mt21c/ : §9.1 `CircleOfFifths.html`, §10.9 `Suspension.html`, §12.4 `TwelveBarBlues.html`, §13.3 `PeriodForm.html`, §14.3.2 `ArpeggiatedAccompaniments.html`, §16.1 `FiguredBassHistoricalContext.html`, §16.3 `TheCadentialSixFourChord.html`, §20.2 `ExamplesOfTheNeapolitanChord.html`, §21.5 `ExamplesWithAugmentedSixthChords.html`, §25.1 `SonataIntroduction.html`, §31.8 `StandardChordProgressions.html`, §31.9 `JazzScales.html`.
 - Open Music Theory (older edition), https://openmusictheory.github.io/ : `popRockHarmony-lament.html`, `popRockHarmony-blues.html`, `bassoContinuo-history.html`. The Pressbooks edition refused automated requests.
-- Wikipedia articles, used only where the sentence carries a citation (named in the tables): Lament bass, Alberti bass, Neapolitan chord, Twelve-bar blues, Eight-bar blues, The Thrill Is Gone, Call It Stormy Monday, Key to the Highway, So What, So What chord, Tune Up, Rhythm changes, Turnaround (music), Giant Steps, Autumn Leaves.
+- Wikipedia articles, read for the design only. Under the source rule none of their claims is on a page unless the cited book was read (jazz.qmd was cleaned on 2026-12-08). Articles: Lament bass, Alberti bass, Neapolitan chord, Twelve-bar blues, Eight-bar blues, The Thrill Is Gone, Call It Stormy Monday, Key to the Highway, So What, So What chord, Tune Up, Rhythm changes, Turnaround (music), Giant Steps, Autumn Leaves.
 
 All web sources were read on 2026-12-08 through a fetch tool that summarises pages. Page numbers of the books Wikipedia cites are as Wikipedia gives them; the books themselves were not opened.

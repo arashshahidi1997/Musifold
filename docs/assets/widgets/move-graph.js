@@ -147,6 +147,8 @@
     { title: "Sultans of Swing", artist: "Dire Straits", where: "verse, D minor", chords: "Dm C B♭ A", labels: "i ♭VII ♭VI V", nodes: ["andalusian"] },
     { title: "Hit the Road Jack", artist: "Ray Charles", where: "loop (shown in A minor)", chords: "Am G F E", labels: "i ♭VII ♭VI V", nodes: ["andalusian"] },
     { title: "Johnny B. Goode", artist: "Chuck Berry", where: "12-bar form, B♭", chords: "B♭7 B♭7 B♭7 B♭7 E♭7 E♭7 B♭7 B♭7 F7 E♭7 B♭7 F7", labels: "I7 I7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7", nodes: ["blues"] },
+    { title: "Hound Dog", artist: "Elvis Presley", where: "12-bar form (shown in A; Presley's version)", chords: "A A A A D D A A E D A A", labels: "I I I I IV IV I I V IV I I", nodes: ["blues"],
+      note: "A straight 12-bar blues in plain I, IV and V (Open Music Theory; Hutchinson Table 12.4.1 lists it). The sources give no sevenths and no key, so these are triads in A." },
     { title: "With or Without You", artist: "U2", where: "loop, D major", chords: "D A Bm G", labels: "I V vi IV", nodes: ["popaxis"] },
     { title: "Someone Like You", artist: "Adele", where: "loop, A major", chords: "A E F♯m D", labels: "I V vi IV", nodes: ["popaxis"] },
   ];
@@ -161,7 +163,7 @@
     tritone: ["Schubert, String Quintet (final cadence)"],
     cliche: ["Stairway to Heaven intro (the line is in the bass)"],
     cadence: ["Deceptive V→vi: Bach, WTC II F-minor Prelude"],
-    blues: ["Hound Dog", "Rock Around the Clock"],
+    blues: ["Don't Be Cruel (12-bar, but the last phrase is a II–V–I; the exact bars are not documented)", "Rock Around the Clock"],
     flat7: ["Sweet Child o' Mine (Mixolydian)"],
   };
 

@@ -79,7 +79,7 @@ coloured by chord: I, IV and V. Click any box to hear that bar.
 ## Heard in {#heard-in}
 
 ::: {.mf-widget data-widget="songs" data-moves="blues"}
-[Songs: Johnny B. Goode. Also Hound Dog and Rock Around the Clock. They play in the interactive version, which needs JavaScript.]{.mf-noscript}
+[Songs: Johnny B. Goode and Hound Dog. Also Don't Be Cruel and Rock Around the Clock. They play in the interactive version, which needs JavaScript.]{.mf-noscript}
 :::
 
 Two more songs from *Open Music Theory* show how a songwriter bends the form.
